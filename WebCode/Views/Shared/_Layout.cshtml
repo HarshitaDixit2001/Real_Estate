@@ -1,0 +1,375 @@
+﻿@{
+    var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    var userName = User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value;
+    var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+    var last_login = User.FindFirst("last_login")?.Value;
+    var pf_img = User.FindFirst("pf_img")?.Value;
+    string profileImg = string.IsNullOrEmpty(pf_img) ? "/images/noimage.jpg" : pf_img;
+    var role_name = User.FindFirst("role_name")?.Value;
+    var sub_role_name = User.FindFirst("sub_role_name")?.Value;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title> @ViewData["Title"] - @SysConstants.COM_NAME | Get Your Dream Plot </title>
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+
+    <!-- Place favicon.png in the root directory -->
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon" />
+    <!-- Font Icons css -->
+    <link rel="stylesheet" href="~/css/font-icons.css?v=1.0">
+    <!-- plugins css -->
+    <link rel="stylesheet" href="~/css/plugins.css?v=1.0">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="~/css/style.css?v=1.6">
+    <!-- Responsive css -->
+    <link rel="stylesheet" href="~/css/responsive.css?v=1.0">
+
+    @*  <script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script> *@
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
+
+
+    <style>
+        .sticky-active a {
+            color: #000 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <div class="body-wrapper">
+
+            <!-- HEADER AREA START (header-5) -->
+            <header class="ltn__header-area ltn__header-5 ltn__header-logo-and-mobile-menu-in-mobile ltn__header-logo-and-mobile-menu ltn__header-transparent gradient-color-4---">
+                <!-- ltn__header-top-area start -->
+                <div class="ltn__header-top-area top-area-color-white">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-7">
+                                <div class="ltn__top-bar-menu">
+                                    <ul>
+                                        <li><a href="mailto:" @SysConstants.COM_EMAIL><i class="fa fa-envelope"></i>@SysConstants.COM_EMAIL </a></li>
+                                        <li><a href="tel:@SysConstants.COM_CONTACT"><i class="fa fa-phone"></i>+@SysConstants.COM_CONTACT  </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="top-bar-right text-end">
+                                    <div class="ltn__top-bar-menu">
+                                        <ul>
+
+                                            <li>
+                                                <!-- ltn__social-media -->
+                                                <div class="ltn__social-media">
+                                                    <ul>
+                                                        <li><a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                                        <li><a href="#" title="Twitter"><i class="fab fa-twitter"></i></a></li>
+
+                                                        <li><a href="#" title="Instagram"><i class="fab fa-instagram"></i></a></li>
+                                                        <li><a href="#" title="Dribbble"><i class="fab fa-youtube"></i></a></li>
+                                                    </ul>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ltn__header-top-area end -->
+                <!-- ltn__header-middle-area start -->
+                <div class="ltn__header-middle-area ltn__header-sticky ltn__sticky-bg-black">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col">
+                                <div class="site-logo-wrap">
+                                    <div class="site-logo">
+                                        <a asp-action="index" asp-controller="home"><img src="@SysConstants.LOGO" alt="Logo" style="width:180px;"></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col header-menu-column menu-color-white">
+                                <div class="header-menu d-none d-xl-block">
+                                    <nav>
+                                        <div class="ltn__main-menu">
+                                            <ul>
+                                                <li><a asp-action="index" asp-controller="home"><span class="fa fa-home"></span> Home </a></li>
+                                                <li><a asp-action="aboutus" asp-controller="home">About  </a></li>
+                                                <li><a asp-action="becomepartner" asp-controller="home">Become Partner</a></li>
+                                                <li class="menu-icon">
+                                                    <a href="#">Projects <span class="fa fa-sort-down"></span></a>
+                                                    <ul>
+                                                        <li><a asp-action="latestproject" asp-controller="home">Latest Project  </a></li>
+                                                        <li><a asp-action="currentproject" asp-controller="home">Current Project  </a></li>
+                                                        <li><a asp-action="projectcompleted" asp-controller="home"> Projects Completed </a></li>
+                                                        <li><a asp-action="upcomingprojects" asp-controller="home"> Upcoming Projects </a></li>
+                                                    </ul>
+                                                </li>
+                                                <li><a asp-action="gallery" asp-controller="home">Gallery</a></li>
+                                                <li><a asp-action="contact" asp-controller="home">Contact Us</a></li>
+                                                <li class="special-link"> <a asp-action="appointment" asp-controller="home"> Book Site Visit </a> </li>
+                                                @if (!string.IsNullOrEmpty(userId))
+                                                {
+                                                    <li class="menu-icon">
+
+                                                        @* <div class="d-none d-md-block text-start">
+                                                            <small class="small-muted">@userName</small>
+                                                        </div> *@
+                                                        <a href="#">
+                                                            <img src="@profileImg" width="36" height="36" class="rounded-circle me-2" alt="user">
+                                                            @userName <span class="fa fa-sort-down"></span>
+                                                        </a>
+                                                        <ul>
+                                                            <li><i class="fa fa-user me-2"></i>User ID: @userId </li>
+                                                            @if (role_name == "admin_role")
+                                                            {
+                                                                <li><a asp-controller="secure" asp-action="dashboard">Dashboard</a></li>
+                                                            }
+                                                            else
+                                                            {
+                                                                <li><a asp-controller="secure" asp-action="user-dashboard">Dashboard</a></li>
+                                                            }
+                                                            <li><hr></li>
+                                                            <li><a asp-action="logout" asp-controller="home">Logout</a></li>
+                                                            @*  <li><a asp-action="latestproject" asp-controller="home">Latest Project  </a></li>
+                                                            <li><a asp-action="currentproject" asp-controller="home">Current Project  </a></li>
+                                                            <li><a asp-action="projectcompleted" asp-controller="home"> Projects Completed </a></li>
+                                                            <li><a asp-action="upcomingprojects" asp-controller="home"> Upcoming Projects </a></li> *@
+                                                        </ul>
+                                                    </li>
+                                                }
+                                                @if (string.IsNullOrEmpty(userId))
+                                                {
+                                                    <!-- Show Register and Login -->
+                                                    <li><a asp-action="adduser" asp-controller="Home">Register</a></li>
+                                                    <li><a asp-action="Login" asp-controller="Home">Login</a></li>
+                                                }
+
+                                            </ul>
+                                        </div>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="col--- ltn__header-options ltn__header-options-2 ">
+                                <!-- Mobile Menu Button -->
+                                <div class="mobile-menu-toggle d-xl-none">
+                                    <a href="#ltn__utilize-mobile-menu" class="ltn__utilize-toggle">
+                                        <svg viewBox="0 0 800 600">
+                                            <path d="M300,220 C300,220 520,220 540,220 C740,220 640,540 520,420 C440,340 300,200 300,200" id="top"></path>
+                                            <path d="M300,320 L540,320" id="middle"></path>
+                                            <path d="M300,210 C300,210 520,210 540,210 C740,210 640,530 520,410 C440,330 300,190 300,190" id="bottom" transform="translate(480, 320) scale(1, -1) translate(-480, -318) "></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ltn__header-middle-area end -->
+            </header>
+            <!-- HEADER AREA END -->
+            <!-- Utilize Mobile Menu Start -->
+            <div id="ltn__utilize-mobile-menu" class="ltn__utilize ltn__utilize-mobile-menu">
+                <div class="ltn__utilize-menu-inner ltn__scrollbar">
+                    <div class="ltn__utilize-menu-head">
+                        <div class="site-logo">
+                            <a asp-action="index" asp-controller="home"><img src="@SysConstants.LOGO" alt="Logo"></a>
+                        </div>
+                        <button class="ltn__utilize-close">×</button>
+                    </div>
+
+                    <div class="ltn__utilize-menu">
+                        <ul>
+                            <li><a asp-action="index" asp-controller="home"><span class="fa fa-home"></span> Home </a></li>
+                            <li><a asp-action="aboutus" asp-controller="home">About  </a></li>
+                            <li><a asp-action="becomepartner" asp-controller="home">Become Partner</a></li>
+                            <li><a asp-action="certification" asp-controller="home">Certification</a></li>
+                            <li class="menu-icon">
+                                <a href="#">Projects <span class="fa fa-sort-down"></span></a>
+                                <ul>
+                                    <li><a asp-action="latestproject" asp-controller="home">Latest Project  </a></li>
+                                    <li><a asp-action="currentproject" asp-controller="home">Current Project  </a></li>
+                                    <li><a asp-action="projectcompleted" asp-controller="home"> Projects Completed </a></li>
+                                    <li><a asp-action="upcomingprojects" asp-controller="home"> Upcoming Projects </a></li>
+                                </ul>
+                            </li>
+                            <li><a asp-action="gallery" asp-controller="home">Gallery</a></li>
+                            <li><a asp-action="contact" asp-controller="home">Contact Us</a></li>
+                            <li class="special-link"> <a asp-action="appointment" asp-controller="home"> Book Site Visit </a> </li>
+                        </ul>
+                    </div>
+                    <div class="ltn__utilize-buttons ltn__utilize-buttons-2">
+                    </div>
+                    <div class="ltn__social-media-2">
+                        <ul>
+                            <li><a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="#" title="Twitter"><i class="fab fa-twitter"></i></a></li>
+                            <li><a href="#" title="Linkedin"><i class="fab fa-linkedin"></i></a></li>
+                            <li><a href="#" title="Instagram"><i class="fab fa-instagram"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Utilize Mobile Menu End -->
+
+            <div class="ltn__utilize-overlay"></div>
+
+            @RenderBody()
+
+
+            <footer class="ltn__footer-area">
+                <div class="footer-top-area section-bg-2 plr--5">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-xl-4 col-md-6 col-sm-6 col-12">
+                                <div class="footer-widget footer-about-widget">
+                                    <div class="footer-logo">
+                                        <div class="site-logo">
+                                            <img src="@SysConstants.LOGO" alt="Logo" style="width:200px;">
+                                        </div>
+                                    </div>
+                                    <p>
+                                        Amrit Ganga Multitrade & Construction LLP offers secure real estate investment opportunities at prime locations, making property ownership easy with minimum down payment options and flexible long-term EMI plans.
+                                    </p>
+                                    <div class="footer-address">
+                                        <ul>
+                                            <li>
+                                                <div class="footer-address-icon">
+                                                    <i class="fa fa-location"></i>
+                                                </div>
+                                                <div class="footer-address-info">
+                                                    <p> Shiv Dham, Near Syndicate Gate, Block No.-201, Adityapur Dist-Seraikela Kharsawan 831013   </p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="footer-address-icon">
+                                                    <i class="fa fa-phone"></i>
+                                                </div>
+                                                <div class="footer-address-info">
+                                                    <p><a href="tel:@SysConstants.COM_CONTACT">@SysConstants.COM_CONTACT  </a></p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="footer-address-icon">
+                                                    <i class="fa fa-envelope"></i>
+                                                </div>
+                                                <div class="footer-address-info">
+                                                    <p><a href="mailto:" @SysConstants.COM_EMAIL>@SysConstants.COM_EMAIL </a></p>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="ltn__social-media mt-20">
+                                        <ul>
+                                            <li><a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                            <li><a href="#" title="Twitter"><i class="fab fa-twitter"></i></a></li>
+                                            <li><a href="#" title="Linkedin"><i class="fab fa-linkedin"></i></a></li>
+                                            <li><a href="#" title="Youtube"><i class="fab fa-youtube"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-md-6 col-sm-6 col-12">
+                                <div class="footer-widget footer-menu-widget clearfix">
+                                    <h4 class="footer-title">Quick Links </h4>
+                                    <div class="footer-menu">
+                                        <ul>
+                                            <li><a asp-action="index" asp-controller="home"> <i class="fa fa-angle-double-right" aria-hidden="true"></i> Home</a></li>
+                                            <li><a asp-action="aboutus" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> About Us</a></li>
+                                            <li><a asp-action="appointment" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Book Site Visit </a></li>
+                                            <li><a asp-action="becomepartner" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i>Become a Partner</a></li>
+                                            <li><a asp-action="certification" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i>Certification</a></li>
+                                            <li><a asp-action="login" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i>User Login</a></li>
+                                            <li><a asp-action="contactus" asp-controller="home">Contact us</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-2 col-md-6 col-sm-6 col-12">
+                                <div class="footer-widget footer-menu-widget clearfix">
+                                    <h4 class="footer-title">Shortcut Links</h4>
+                                    <div class="footer-menu">
+                                        <ul>
+                                            <li><a asp-action="currentproject" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Current Projects </a></li>
+                                            <li><a asp-action="projectcompleted" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Projects Completed </a></li>
+                                            <li><a asp-action="upcomingprojects" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Upcoming Projects </a></li>
+                                            <li><a asp-action="gallery" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Gallery </a></li>
+                                            <li><a asp-action="trackbooking" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Track Booking </a></li>
+                                            <li><a asp-action="login" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Admin Login</a></li>
+                                            <li><a asp-action="index" asp-controller="home"> Sitemap</a></li>
+                                            <li><a asp-action="termsandcondition" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Terms & Conditions</a></li>
+                                            <li><a asp-action="privacypolicy" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Privacy Policy</a></li>
+                                            <li><a asp-action="disclaimer" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Disclaimer</a></li>
+                                            <li><a asp-action="refundpolicy" asp-controller="home"><i class="fa fa-angle-double-right" aria-hidden="true"></i> Refund Policy</a></li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-md-6 col-sm-12 col-12">
+                                <div class="footer-widget footer-newsletter-widget">
+                                    <h4 class="footer-title">Latest News</h4>
+                                    <div class="footer-newsletter">
+                                        <p>
+                                            <marquee direction="up" scrollamount="5" height="200px" width="auto" onmouseover="this.stop();" "=" " onmouseout="this.start();" style="color:;">
+                                                <p>
+                                                    Amrit Ganga Multitrade & Construction LLP offers secure real estate investment opportunities at prime locations, making property ownership easy with minimum down payment options and flexible long-term EMI plans.
+                                                </p>
+                                            </marquee>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ltn__copyright-area ltn__copyright-2 section-bg-7  plr--5">
+                    <div class="container-fluid ltn__border-top-2">
+                        
+                        <div class="row align-items-center">
+
+                            <div class="col-md-6 text-center text-md-start">
+                                <p class="mb-0">
+                                    © @DateTime.Now.Year All Rights Reserved.
+                                </p>
+                            </div>
+
+                            <div class="col-md-6 text-center text-md-end">
+                                <p class="mb-0">
+                                    <i class="fas fa-code me-1 text-warning"></i>
+                                    Developed with ❤️ by
+                                    <a href="https://gensoftech.com"
+                                       target="_blank"
+                                       class="footer-link">
+                                        Gen Softech
+                                    </a>
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+    @await Html.PartialAsync("_Sweetalert")
+    @await Html.PartialAsync("_loader")
+
+    <!-- All JS Plugins -->
+
+    <script src="~/js/main.js?v=1.0"></script>
+    <script src="~/js/site.js?v=1.0"></script>
+
+</body>
+</html> 

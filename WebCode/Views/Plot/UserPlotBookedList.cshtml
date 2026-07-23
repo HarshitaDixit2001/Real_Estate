@@ -1,0 +1,543 @@
+﻿@{
+    ViewData["Title"] = "Plot Booked Details";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Breadcrumb -->
+<section class="content-header d-flex justify-content-between align-items-center py-2 border-bottom">
+    <h4 class="mb-0 fw-semibold text-secondary">
+        <i class="fa fa-list me-2 text-muted"></i>Booked Plot Details
+    </h4>
+</section>
+<div class="clearfix"></div>
+<br />
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-sm-2 d-none">
+            <select id="project_id" name="project_id" asp-items="ViewBag.ProjectList"
+                    onchange="PhaseSelect()" class="form-control select2">
+                <option value="0">🔍 Search Project </option>
+            </select>
+        </div>
+        <div class="col-sm-2 d-none">
+            <select id="phase_id" name="phase_id" class="form-control select2" onchange="AreaSelect()">
+                <option value="0">🔍 Search Phase</option>
+            </select>
+        </div>
+        <div class="col-sm-2 d-none">
+            <select id="area_id" name="area_id" class="form-control select2">
+                <option value="0">🔍 Search Area</option>
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <select id="plot_id" name="plot_id" asp-items="ViewBag.PlotList" class="form-control select2">
+                <option value="0">🔍 Search Plot </option>
+            </select> 
+        </div>
+
+        <div class="col-sm-2 d-none">
+            <input id="user_id" name="user_id" class="form-control" placeholder="User Id." />
+        </div>
+        <div class="col-sm-2 d-none">
+            <select id="status" name="status" class="form-control">
+                @*<option value="0">🔍 Plot Status </option>  
+                <option value="1">🟢 Available</option> 
+                <option value="3">🔵 Fully Paid</option>
+                <option value="4">🔴 Cancelled</option> 
+                <option value="5">⛔ Not for Sale</option>*@
+                <option value="2">🟠 Booked</option>
+            </select>
+        </div>
+        <div class="col-sm-2">
+            <input type="button" id="btnSearch" class="btn btn-info" value="Search" />
+        </div>
+
+        <div class="col-sm-12">
+            <div class="table-responsive mb-4">
+                <table id="tblList" class="table table-striped table-hover display nowrap cell-border" style="width:100%"> </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@await Html.PartialAsync("_DatatableScript")
+@await Html.PartialAsync("_Sweetalert")
+<script>
+    let token = "";
+    const DOWNLOAD_FILE_NAME="plot_";
+    const user_id = '@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value'; 
+    $(function () {
+        token = "@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(ViewBag.Token?.ToString()))";
+
+        const formatDate = date => date.toLocaleDateString('en-GB').split('/').join('-');
+        const today = new Date();
+        //$('#checkdate').val(formatDate(today));
+        $('#checkdate').datetimepicker({ timepicker: false, format: 'd-m-Y' });
+
+
+        PaymentOption();
+        BindTableData();
+        $('#btnSearch').on('click', function () {  BindTableData(); });
+    });
+
+
+    function BindTableData() {
+         showLoader();
+         const formData = new FormData();
+         formData.append('project_id', $('#project_id').val() || 0);
+         formData.append('phase_id', $('#phase_id').val() || 0);
+         formData.append('area_id', $('#area_id').val() || 0);
+         formData.append('plot_id', $('#plot_id').val());
+         formData.append('user_id', user_id);
+         //formData.append('uid', uid);
+         formData.append('status', $('#status').val() || 0);
+         $.ajax({
+             url: '/plot/get-plot-list',
+             type: 'POST',
+             data: formData,
+             processData: false,
+             contentType: false,
+             success: function (response) {
+                 hideLoader();
+                 if (response.success === true) {
+                     const data = response.data || [];
+                     $('#tblList').DataTable({
+                         dom: 'Blfrtip',
+                         scrollX: true,
+                         scrollCollapse: true,
+                         destroy: true,
+                         responsive: true,
+                         autoWidth: false,
+                         language: { emptyTable: "No records found" },
+                         "lengthMenu": [[15, 50, 100, -1], [15, 50, 100, "All"]],
+                         "pageLength": 15,
+                         buttons: [
+                             { extend: 'excelHtml5', text: 'Excel', filename: () => DOWNLOAD_FILE_NAME + new Date().toLocaleString('sv-SE').replace(/[: ]/g, '_') },
+                             { extend: 'csvHtml5', text: 'CSV', filename: () => DOWNLOAD_FILE_NAME + new Date().toLocaleString('sv-SE').replace(/[: ]/g, '_') },
+                             { extend: 'pdfHtml5', text: 'PDF', orientation: 'landscape', pageSize: 'A4', filename: () => DOWNLOAD_FILE_NAME + new Date().toLocaleString('sv-SE').replace(/[: ]/g, '_')},
+                             { extend: 'copyHtml5', text: 'Copy'},
+                         ],
+                         data: data,
+                         columns: [
+                         
+                         { title: '#', data: null, className: 'text-center', render: function (data, type, row, meta) { return meta.row + 1;  } },
+                         {
+                            data: null,
+                            title: 'Payment',
+                            orderable: false,
+                            className: 'text-center',
+                            render: (_, __, r) => {
+                                if (r.status == 2) {
+                                    return ` <button class="btn btn-sm btn-warning fw-semibold px-3" onclick='openEmiPayModal(${JSON.stringify(r)})'> Pay Now </button>`;
+                                }
+                                if (r.status == 3) {
+                                    return `<span class="text-success fw-semibold"> <i class="fa fa-check-circle me-1"></i> Fully Paid </span>`;
+                                }
+                                return '';
+                            }
+                         },
+                         {
+                            data: 'status_item',
+                            title: 'Status',
+                            orderable: false,
+                            render: function (t, _, r) {
+                                // if (r.status === '1') {
+                                //      return ` <a href="/plot/plot-book/${r.plot_id}" class="btn btn-sm btn-success">  Book Now </a> `;
+                                // }
+                                const map = {
+                                    '2': { cls: 'success', icon: 'fa-check-circle' },   // Booked
+                                    '3': { cls: 'primary', icon: 'fa-check-double' },   // Fully Paid
+                                    '4': { cls: 'danger',  icon: 'fa-times-circle' },   // Cancelled
+                                    '5': { cls: 'secondary', icon: 'fa-ban' }           // Not for Sale
+                                };
+                                const s = map[r.status] || { cls: 'secondary', icon: 'fa-info-circle' };
+                                return ` <span class="text-${s.cls}"> <i class="fa ${s.icon} me-1"></i>${t} </span>`;
+                            }
+                         },
+                         { data: 'project_name', title: 'Project <br>Name' },
+                         { data: 'phase_name', title: 'Phase <br>Name' },
+                         { data: 'area_name', title: 'Area <br>Name' },
+                         { data: 'plot_name', title: 'Plot <br>Name' },
+
+                         { data: 'plot_size_sqft',  title: 'Plot Size <br>(Sq. Ft.)' },
+                         { data: 'rate_per_sqft',   title: 'Rate Per <br>(Sq. Ft.)' },
+                         { data: 'total_amount',    title: 'Total <br>Amount' },
+                         { data: 'booking_amount',  title: 'Booking <br>Amount' },
+                         { data: 'discount',        title: 'Discount' },
+                         { data: 'consideration_amount', title: 'Consideration <br>Amount' },
+                         { data: 'term_amount',          title: 'Term <br>Amount' },
+                         {
+                             data: 'final_amount',
+                             title: 'Final <br>Amount',
+                             render: d => `<span style="color:blue;font-weight:600">${d}</span>`
+                         },
+                         {
+                             data: 'total_paid',
+                             title: 'Total <br>Paid',
+                             render: d => `<span style="color:green;font-weight:600">${d}</span>`
+                         },
+                         {
+                             data: 'due_amount',
+                             title: 'Due <br>Amount',
+                             render: d => `<span style="color:red;font-weight:600">${d}</span>`
+                         },
+
+                        // { data: 'interest_rate', title: 'Interest <br>Rate %', render: d => d ? d + ' %' : '-' },
+                        // { data: 'interest',             title: 'Interest <br>Amount' },
+                         { data: 'emi_amount',           title: 'EMI <br>Amount' },
+                         { data:'tenure_months',         title:'Total <br>EMI', className:'text-center',  render:(d,t,r)=>r.status==2 ? `<a href="/plot/user-booked-plot-emi/${r.plot_id}" target="_blank" class="emi-link"> ${d}  </a>` : '' },
+                         { data: 'paid_emi',             title: 'Paid <br>EMI' },
+                         { data: 'pending_emi',          title: 'Pending <br>EMI' },
+                          { data: 'emi_type', title: 'EMI <br>Type', render: d => ({12:'📅 Monthly',4:'📆 Quarterly',2:'🗓️ Half-Yearly',1:'📘 Yearly'})[d] || '-' },
+                         //{ data: 'user_id',              title: 'User ID' },
+                         //{ data: 'name',                 title: 'User <br>Name' },
+                         { data: 'booking_ref_no',              title: 'Booking <br>Reference ID' },
+                         { data: 'book_date', title: 'Booking <br>Date',  render: (data) => data ? new Date(data).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-') : '' },
+                         ],
+                     });
+                 }
+             },
+             error: function (xhr, status, error) {
+                showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.');
+             }
+         });
+     }
+
+
+
+    function PhaseSelect() {
+        const project_id = $('#project_id').val();
+        const $phase = $('#phase_id');
+        const defaultText = '🔍 Search Phase';
+        $phase.empty().append(`<option value="0">${defaultText}</option>`);
+        if (!project_id || project_id == 0) {  $phase.val(0);  return; }
+        $.get(`/common/get-master-dropdown?id=${project_id}&mst_key=GET_PHASE_LIST`)
+            .done(function (res) {
+                if (!res || !res.data || res.data.length === 0) { $phase.val(0);  return; }
+                $.each(res.data, function (_, i) { $phase.append(`<option value="${i.value}">${i.text}</option>`); });
+            })
+            .fail(function () { $phase.empty().append(`<option value="0">${defaultText}</option>`);  $phase.val(0); });
+    }
+
+
+
+    function AreaSelect() {
+        const phase_id = $('#phase_id').val();
+        const $area = $('#area_id');
+        const defaultText = '🔍 Search Area';
+        $area.empty().append(`<option value="0">${defaultText}</option>`);
+        if (!phase_id || phase_id == 0) {  $area.val(0);  return; }
+        $.get(`/common/get-master-dropdown?id=${phase_id}&mst_key=GET_AREA_LIST`)
+            .done(function (res) {
+                if (!res || !res.data || res.data.length === 0) { $area.val(0);  return; }
+                $.each(res.data, function (_, i) { $area.append(`<option value="${i.value}">${i.text}</option>`); });
+            })
+            .fail(function () { $area.empty().append(`<option value="0">${defaultText}</option>`);  $area.val(0); });
+    }
+
+</script>
+
+
+
+
+
+
+
+
+
+<!-- EMI Payment Modal -->
+<div class="modal fade" id="emiPayModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content shadow">
+            <form id="SubmitForm">
+                <!-- Modal Header -->
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title"><i class="fa fa-credit-card me-2"></i>Make Plot Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Hidden Inputs --> 
+                <input type="hidden" id="m_plot_id" name="m_plot_id">
+                <input type="hidden" id="uid" name="uid">
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <!-- Customer -->
+                        <div class="col-md-6">
+                            <label class="fw-semibold">Customer</label>
+                            <div id="m_name" class="form-control bg-light"></div>
+                        </div>
+
+                        <!-- Plot -->
+                        <div class="col-md-6">
+                            <label class="fw-semibold">Plot</label>
+                            <div id="m_plot" class="form-control bg-light"></div>
+                        </div>
+
+                      
+                        <div class="col-md-4">
+                            <label class="fw-semibold">Amount Paid Till Date</label>
+                            <div type="text" id="m_paid_amount" class="form-control"></div> 
+                        </div>
+                        
+                       
+                        <div class="col-md-4">
+                            <label class="fw-semibold">Remaining Payable Amount</label>
+                            <input type="text" id="pay_amount" name="pay_amount" class="form-control"
+                                   maxlength="9" onkeypress="return onlyInteger(event)">
+                        </div>
+                    
+                        <!-- Payment Mode -->
+                        <div class="col-md-4">
+                            <label class="fw-semibold">Payment Mode</label>
+                            <select id="pay_id" name="pay_id" onchange="PaymentOption()" class="form-control">
+                                <option value="0">🔍Payment Option</option>
+                                @* <option value="1">💵 Cash</option>
+                                <option value="4">🏦 Net Banking</option> 
+                                <option value="3">📲 UPI</option>
+                                <option value="5">🧾 Cheque</option>
+                                <option value="6">💳 Credit Card</option>
+                                <option value="7">💳 Debit Card</option>
+                                <option value="8">📄 DD</option> *@
+                                <option value="9">👛Company Wallet</option>
+                            </select>
+                        </div>
+
+
+
+
+
+                        <div id="div_bank_name" class="col-md-4">
+                            <label class="fw-semibold">Bank Name</label>
+                            <input id="bank_name" name="bank_name" class="form-control" type="text" placeholder="Bank Name" maxlength="50" />
+                        </div>
+
+                        <div id="div_check_no" class="col-md-4">
+                            <label class="fw-semibold">Transaction / Ref No.</label>
+                            <input id="check_no" name="check_no" class="form-control" type="text" placeholder="DD/Cheque/UPI/Tran No." maxlength="35" />
+                        </div>
+
+                        <div id="div_checkdate" class="col-md-4">
+                            <label class="fw-semibold">Bank Date</label>
+                            <input id="checkdate" name="checkdate" class="form-control" placeholder="Date" maxlength="20">
+                        </div>
+                        <div class="clearfix"></div>
+                        <div id="div_walletBalance" class="col-md-6">
+                            <label class="fw-semibold"> Wallet Balance</label>
+                            <strong><span id="lbl_walletBalance">0.00</span></strong>
+                        </div>
+                        <div class="clearfix"></div>
+                         
+                        <div class="col-md-12">
+                            <label>Remarks</label>
+                            <textarea id="remark" name="remark" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="btnsubmit" class="btn btn-success fw-semibold">
+                        <i class="fa fa-check me-1"></i>Confirm Payment
+                    </button>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    function openEmiPayModal(r){  
+        $('#m_plot_id').val(r.plot_id);
+        $('#uid').val(r.uid); 
+        $('#m_name').text(`${r.name} (ID: ${r.user_id})`);
+        $('#m_plot').text(r.plot_name + ' - '+ r.plot_size_sqft + ' (Sq. Ft.)'); 
+        $('#paydate').text(new Date().toISOString().split('T')[0]); 
+        $('#m_paid_amount').text(r.total_paid);
+        $('#pay_amount').val(r.due_amount); 
+        $('#pay_id').val(0);
+        // Open modal (backdrop static + keyboard false)
+        new bootstrap.Modal(document.getElementById('emiPayModal'), {backdrop:'static', keyboard:false}).show();
+    }
+
+
+
+
+    $('#btnsubmit').on('click', function () {
+        const emiAmount = Number($('#pay_amount').val().replace(/[^\d]/g,''));
+        const customer = $('#m_name').text();
+        const plotName = $('#m_plot').text();
+        const payMode = $('#pay_id option:selected').text();
+        Swal.fire({
+            icon: 'warning',
+            title: 'Confirm Remaining Payable Amount',
+            html: `
+                <div style="text-align:left; font-size:15px; line-height:1.6;">
+                    <p><strong>Are you sure you want to proceed with this EMI payment?</strong></p>
+                    <ul style="padding-left:18px;">
+                        <li>Customer: <b>${customer}</b></li>
+                        <li>Plot: <b>${plotName}</b></li>
+                        <li>Pay Amount: <b>₹ ${emiAmount.toLocaleString()}</b></li>
+                        <li>Payment Mode: <b>${payMode}</b></li>
+                    </ul>
+                    <p>This action cannot be undone.</p>
+                </div>
+            `,
+            showCancelButton: true,
+            confirmButtonText: 'Yes, Payable Amount',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#28a745',
+            cancelButtonColor: '#dc3545',
+            width: '38%'
+        }).then((result) => {
+            if (result.isConfirmed) {  submitEmiPayment(); }
+        });
+    });
+
+
+    function submitEmiPayment() {
+      
+        let plot_id = +$('#m_plot_id').val() || 0;
+        let uid =  +$('#uid').val() || 0;
+        let pay_amount = +$('#pay_amount').val() || 0;
+        let pay_id = +$('#pay_id').val() || 0;
+        
+        if (plot_id === 0) { showErrorLog('Error', 'Invalid plot selected.'); return; }
+        if (uid === 0) { showErrorLog('Error', 'Customer is required.'); return; }
+        if (pay_amount === 0) {  showErrorLog('Error', 'EMI Amount is not valid.'); return; }
+        if (pay_id === 0) { showErrorLog('Error', 'Please select a payment mode.'); return; }
+
+        const formData = new FormData($('#SubmitForm')[0]);
+        formData.set("plot_id", plot_id); 
+
+        showLoader();
+        $.ajax({
+            url: '/plot/user-emi-payment-of-plot-book',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                hideLoader();
+                if (response.success) {
+
+                       let pay_amount = Number($('#pay_amount').val().replace(/[^\d]/g,''));
+                       let customer = $('#m_name').text();
+                       let plotName = $('#m_plot').text();
+                       let emi_month = $('#emi_month').text();
+                       let payMode = $('#pay_id option:selected').text();
+
+                       Swal.fire({
+                            icon: 'success',
+                            title: 'EMI Payment Successful',
+                            html: `
+                                <div style="text-align:left; font-size:15px; line-height:1.6;">
+                                    <p>The EMI payment has been recorded successfully.</p>
+                                    <ul style="padding-left:18px;">
+                                        <li>Customer: <b>${customer})</b></li>
+                                        <li>Plot: <b>${plotName}</b></li>
+                                        <li>EMI Month: <b>${emi_month}</b></li>
+                                        <li>EMI Amount: <b>₹ ${Number(pay_amount).toLocaleString()}</b></li>
+                                        <li>Payment Mode: <b>${payMode}</b></li>
+                                    </ul>
+                                </div>
+                            `,
+                            confirmButtonText: 'OK',
+                            confirmButtonColor: '#28a745',
+                            allowOutsideClick: false,  // Prevent closing by clicking outside
+                            allowEscapeKey: false,     // Prevent closing with ESC
+                            allowEnterKey: false       // Prevent auto-confirm with Enter
+                        }).then(() => {
+                            // Refresh DataTable or perform other actions
+                            BindTableData();
+                            // Close modal if open
+                            bootstrap.Modal.getInstance(document.getElementById('emiPayModal')).hide();
+                        });
+                         
+                    $('#SubmitForm')[0].reset(); 
+                    $('#plot_id').val(0);
+                    $('#uid').val(0);
+                } else {
+                    showErrorLog('Error', response.message);
+                }
+            },
+            error: function () {
+                hideLoader();
+                showErrorLog('Error', 'Unexpected error occurred.');
+            }
+        });
+    }
+
+
+    function PaymentOption() {
+        let pay_id = $('#pay_id').val();
+        if (pay_id == "0" || pay_id == "1" || pay_id == "2" || pay_id == "9" || pay_id == "10") {
+            $('#div_bank_name').hide();
+            $('#div_check_no').hide();
+            $('#div_checkdate').hide();
+        }
+        else {
+            $('#div_bank_name').show();
+            $('#div_check_no').show();
+            $('#div_checkdate').show();
+        }
+        $('#div_walletBalance').hide();
+        $('#lbl_walletBalance').text('0.00');
+        if(pay_id == "9" || pay_id == "10"){
+            $('#div_walletBalance').show();
+            BindBalance();
+        }
+    }
+
+     function BindBalance() {
+        let URL_SPONSOR_NAME = `/common/master-reports`;
+        let uid = $('#uid').val();
+        let pay_id = $('#pay_id').val();
+        let mst_key="GET_BASIC_USER_DATA";
+        if (uid == "") {
+            $('#lbl_walletBalance').text('0.00');
+            return;
+        }
+        $('#lbl_walletBalance').text('Loading...');
+        $.ajax({
+            url: `${URL_SPONSOR_NAME}?id=${uid}&mst_key=${mst_key}`,
+            type: 'GET',
+            success: function (response) {
+                const dataArray = JSON.parse(response.data) || [];
+                const data = dataArray[0] || {};
+                if (response.data !== null) {
+                    if (pay_id == "9") { $('#lbl_walletBalance').text(data.company_wallet.toFixed(2)); }
+                    if (pay_id == "10") { $('#lbl_walletBalance').text(data.payout_wallet.toFixed(2)); }
+                }
+                else { $('#lbl_walletBalance').text('0.00'); }
+            },
+            error: function () { $('#lbl_walletBalance').text('0.00'); }
+        });
+    }// }
+    
+</script>
+@await Html.PartialAsync("_DatePicker")
+
+
+
+
+
+
+<style>
+    .emi-link {
+        color: #0d6efd;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+        .emi-link:hover {
+            color: #084298;
+            text-decoration: none;
+        }
+</style>

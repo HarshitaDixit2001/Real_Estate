@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    p {
+        text-align: justify;
+    }
+
+</style>
+<!-- Inner Area -->
+<!-- BREADCRUMB AREA START -->
+<div class="ltn__breadcrumb-area text-left bg-image " data-bs-bg="/img/bg/14.png">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ltn__breadcrumb-inner">
+                    <h1 class="page-title" style="color:#fff;">About Us</h1>
+                    <div class="ltn__breadcrumb-list">
+                        <ul style="color:#fff;">
+                            <li style="color:#fff;"><a asp-action="index" asp-controller="home"><span class="ltn__secondary-color"><i class="fas fa-home"></i></span> Home</a> <span class="fa fa-angle-right"></span></li>
+                            <li style="color:#fff;">About </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- BREADCRUMB AREA END -->
+<!-- ABOUT US AREA START -->
+<div class="ltn__about-us-area pt-120--- pb-90 mt--30 wow fadeInLeft animated " data-wow-duration="1500ms" data-wow-delay="0ms">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-6 align-self-center">
+                <div class="about-us-info-wrap">
+                    <div class="section-title-area ltn__section-title-2--- mb-20">
+                        <h6 class="section-subtitle section-subtitle-2 ltn__secondary-color">About Us</h6>
+                        <h1 class="section-title">About <span> AGMC Groups </span></h1>
+                        <p>
+                            Amrit Ganga Multitrade & Construction LLP is committed to making land ownership simple, secure, and accessible. Backed by over 40 years of real estate experience, we offer well-planned plots at prime locations with strong future value. For the first time in Jamshedpur, we introduce an easy EMI payment plan, enabling customers to invest comfortably. With transparent processes, trusted development practices, and a customer-centric approach, we help families and investors confidently own property and build a better future.
+                        </p>
+                    </div> 
+                    <div class="btn-wrapper animated">
+                        <a asp-action="contact" asp-controller="home" class="theme-btn-1 btn btn-effect-1">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-lg-6 ">
+                <div class="about-us-img-wrap about-img-leftwow fadeInRight animated " data-wow-duration="1500ms" data-wow-delay="0ms">
+                    <img src="/img/about-img-11.png" alt="About Us Image">
+                    <div class="about-us-img-info about-us-img-info-2 about-us-img-info-3">
+
+                        <div class="ltn__video-img ltn__animation-pulse1">
+                            <%--  <img src="/img/abt-img1.png" alt="video popup bg image">--%>
+                            <!-- <a class="ltn__video-icon-2 ltn__video-icon-2-border---" href="https://www.youtube.com/embed/X7R-q9rsrtU?autoplay=1&showinfo=0"  data-rel="lightcase:myCollection">
+                                <i class="fa fa-play"></i>
+                            </a> -->
+                        </div>
+                    </div>
+                </div>
+            </div> 
+        </div> 
+        <div class="clearfix"></div> <br /> 
+    </div>
+</div>
+<!-- ABOUT US AREA END -->
+<!-- FEATURE AREA START ( Feature - 6) -->
+<div class="ltn__feature-area section-bg-1 pt-120 pb-90 mb-120 wow bounceInUp animated " data-wow-duration="1500ms" data-wow-delay="0ms">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title-area ltn__section-title-2--- text-center">
+                    <h6 class="section-subtitle section-subtitle-2 ltn__secondary-color"> RC Pro Developers and Builders Pvt Ltd </h6>
+                    <h1 class="section-title">Our Presence</h1>
+                </div>
+            </div>
+        </div>
+        <div class="row ltn__custom-gutter--- justify-content-center">
+            <div class="col-lg-6 col-sm-6 col-12">
+                <div class="ltn__feature-item ltn__feature-item-6 text-center bg-white  box-shadow-1">
+
+                    <div class="ltn__feature-info">
+                        <h3><a href="#">Our Vision</a></h3>
+                        <p>
+                            To become a trusted leader in real estate by delivering high-quality, well-planned developments that create lasting value and make property ownership accessible to every aspiring family and investor.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-sm-6 col-12">
+                <div class="ltn__feature-item ltn__feature-item-6 text-center bg-white  box-shadow-1 active">
+                    <div class="ltn__feature-info">
+                        <h3><a href="#">Our Mission</a></h3>
+                        <p>
+                            Our mission is to offer secure plots at prime locations with transparent processes, flexible EMI options, and over 40 years of expertise, ensuring affordable, reliable, and future-ready investment opportunities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- FEATURE AREA END -->
+<script src="~/js/jquery-3.7.1.min.js"></script>

@@ -1,0 +1,442 @@
+﻿@model ProductView
+@{
+    ViewData["Title"] = Model.pid == 0 ? "Add Product" : "Edit Product";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+ 
+<!-- Breadcrumb -->
+@* <section class="content-header">
+    <ol class="breadcrumb pull-left"> 
+        <li><a><i class="fa fa-list"></i> Product Management</a></li>
+        <li class="active"></li>
+    </ol>
+</section> *@
+<!-- Breadcrumb -->
+<section class="content-header d-flex justify-content-between align-items-center py-2 border-bottom">
+    <h4 class="mb-0 fw-semibold text-secondary">
+        <i class="fa fa-list me-2 text-muted"></i>Product Management
+    </h4> 
+</section>
+<div class="clearfix"></div>
+<br />
+
+
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-bd lobidrag">
+                <div class="panel-body">
+                    <!-- Form: Add / Edit -->
+                    <div class="bg-dark">
+                        <h4 class="header-title">Product Management</h4>
+                        <a asp-action="product" asp-controller="secure" class="text-primary font-bold text-right"> <i class="fa fa-list" aria-hidden="true"></i> Product List</a>
+                    </div>
+                     
+
+                        <form asp-action="product-add" asp-controller="secure" method="post" asp-route-id="@Model?.pid" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="pid" />
+
+                        <!-- Title fields (t1 to t5) -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label asp-for="cat_id" class="control-label">Category</label>
+                                <select asp-for="cat_id" id="cat_id" name="cat_id" asp-items="ViewBag.CategoryList"
+                                         onchange="Bind_product_code()" class="form-control select2">
+                                    <option value="0">🔍Select an Option</option>
+                                </select> 
+                                <span asp-validation-for="cat_id" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="batch_id" class="control-label"></label>
+                                <select asp-for="batch_id" asp-items="ViewBag.BatchList" class="form-control select2">
+                                    <option value="0"> @SysConstants.DROPDOWN_DEFAULT </option>
+                                </select>
+                            </div>
+                            @* <div class="col-md-4">   onchange="SubCategorySelect()"
+                                <label asp-for="sub_cat_id" class="form-label">Sub-Category</label>
+                                <select id="sub_cat_id" name="sub_cat_id" asp-items="ViewBag.SubCategoryList" class="form-control select2"></select>
+                            </div> *@
+                        </div>
+
+                        <div class="clearfix"></div>
+                        <div class="row mb-3">
+                            <div class="col-md-2">
+                                <label asp-for="prod_code" class="form-label"></label> <span class="font-bold text-danger">*</span>
+                                <input asp-for="prod_code" class="form-control" readonly />
+                                <span asp-validation-for="prod_code" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="prod_name" class="form-label"></label> <span class="font-bold text-danger">*</span>
+                                <input asp-for="prod_name" class="form-control" />
+                                <span asp-validation-for="prod_name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="hsncode" class="form-label"></label> <span class="font-bold text-danger">*</span>
+                                <input asp-for="hsncode" class="form-control" />
+                                <span asp-validation-for="hsncode" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="barcode" class="form-label"></label>
+                                <input asp-for="barcode" class="form-control" />
+                            </div>
+                        </div>
+
+
+                        <h6 class="mb-3 border-bottom pb-2 text-primary">
+                            <i class="fa fa-money me-2"></i> Pricing
+                        </h6>
+
+
+                        <div class="row mb-3">
+                            
+                            <div class="col-md-2">
+                                <label asp-for="pur_price" class="form-label"></label>
+                                <input asp-for="pur_price" class="form-control" onkeypress="return onlyDecimal(event)" />
+                                <span asp-validation-for="pur_price" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2" style="display:none;">
+                                <label asp-for="mrp" class="form-label"></label>
+                                <input asp-for="mrp" class="form-control"/>
+                                <span asp-validation-for="mrp" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2" style="display:none;">
+                                <label asp-for="asso_price" class="form-label"></label>
+                                <input asp-for="asso_price" class="form-control" />
+                                <span asp-validation-for="asso_price" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2" style="display:none;">
+                                <label asp-for="cust_price" class="form-label"></label>
+                                <input asp-for="cust_price" class="form-control" />
+                                <span asp-validation-for="cust_price" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="fran_price" class="form-label"></label>
+                                <input asp-for="fran_price" class="form-control" onkeypress="return onlyDecimal(event)" />
+                                <span asp-validation-for="fran_price" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-2">
+                                <label asp-for="gst" class="form-label"></label>
+                                <select asp-for="gst" class="form-control select2">
+                                    <option value="0.00"> 0 %  </option>
+                                    <option value="5.00"> 5 % </option>
+                                    <option value="12.00"> 12 % </option>
+                                    <option value="18.00"> 18 % </option>
+                                    <option value="28.00"> 28 % </option>
+                                </select>
+                                <span asp-validation-for="gst" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <h6 class="mb-3 border-bottom pb-2 text-primary" style="display:none;">
+                            <i class="fa fa-share-alt me-2"></i> Distribute BV
+                        </h6>
+
+                        <div class="row mb-3">
+                            <div class="col-md-2" style="display:none;">
+                                <label asp-for="b_bv" class="form-label">@SysConstants.B_BV</label>
+                                <input asp-for="b_bv" class="form-control" />
+                                <span asp-validation-for="b_bv" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2" style="display:none;">
+                                <label asp-for="m_bv" class="form-label">@SysConstants.M_BV</label>
+                                <input asp-for="m_bv" class="form-control" />
+                                <span asp-validation-for="m_bv" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-2" style="display:none;">
+                                <label asp-for="f_bv" class="form-label">@SysConstants.F_BV</label>
+                                <input asp-for="f_bv" class="form-control" />
+                            </div>
+
+                            <div class="col-md-2 form-check pt-2" style="display:none;">
+                                <br />
+                                <input asp-for="default_show" class="form-check-input me-2" />
+                                <label asp-for="default_show" class="form-check-label"></label>
+                            </div>
+                        </div>
+
+
+
+
+                        <h6 class="mb-3 border-bottom pb-2 text-primary">
+                            <i class="fa fa-ruler me-2"></i> Measurement
+                        </h6>
+                        <div class="row mb-3">
+                            <div class="col-md-2" style="display:none;">
+                                <label asp-for="width" class="form-label"></label>
+                                <input asp-for="width" class="form-control" />
+                            </div>
+                            <div class="col-md-2" style="display:none;">
+                                <label asp-for="height" class="form-label"></label>
+                                <input asp-for="height" class="form-control" />
+                            </div>
+                           
+                            <div class="col-md-2"> 
+                                <label asp-for="lenght_unit" class="control-label"></label>
+                                <select asp-for="lenght_unit" asp-items="ViewBag.LenghtUnitList" class="form-control select2">
+                                    <option value="0"> @SysConstants.DROPDOWN_DEFAULT </option>
+                                </select> 
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="lenght" class="form-label"></label>
+                                <input asp-for="lenght" class="form-control" />
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="weight" class="form-label"></label>
+                                <input asp-for="weight" class="form-control" />
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="case_size" class="form-label"></label>
+                                <input asp-for="case_size" class="form-control" />
+                            </div>
+
+                        </div>
+
+
+                        <h6 class="mb-3 border-bottom pb-2 text-primary">
+                            <i class="fa fa-upload me-1"></i> Upload Images
+                        </h6>
+
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="img1">Image 1</label>
+                                <input type="file" asp-for="img1" class="form-control" onchange="previewImage(event, 'img_name_1')" accept="image/*" />
+                                <span asp-validation-for="img1" class="text-danger"></span>
+                                <img id="img_name_1" class="img-thumbnail mt-2" style="max-height: 150px;"
+                                     src="@($"/{Model.img_name_1 ?? "NoImage.jpg"}")"
+                                     onclick="showZoom(this.src)" />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="img2">Image 2</label>
+                                <input type="file" asp-for="img2" class="form-control" onchange="previewImage(event, 'img_name_2')" accept="image/*" />
+                                <span asp-validation-for="img2" class="text-danger"></span>
+                                <img id="img_name_2" class="img-thumbnail mt-2" style="max-height: 150px;"
+                                     src="@($"/{Model.img_name_2 ?? "NoImage.jpg"}")"
+                                     onclick="showZoom(this.src)" />
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="img3">Image 3</label>
+                                <input type="file" asp-for="img3" class="form-control" onchange="previewImage(event, 'img_name_3')" accept="image/*" />
+                                <span asp-validation-for="img3" class="text-danger"></span>
+                                <img id="img_name_3" class="img-thumbnail mt-2" style="max-height: 150px;"
+                                     src="@($"/{Model.img_name_3 ?? "NoImage.jpg"}")"
+                                     onclick="showZoom(this.src)" />
+                            </div>
+
+                            <div class="col-md-4 mb-3" style="display:none;">
+                                <label asp-for="img4">Image 4</label>
+                                <input type="file" asp-for="img4" class="form-control" onchange="previewImage(event, 'img_name_4')" accept="image/*" />
+                                <span asp-validation-for="img4" class="text-danger"></span>
+                                <img id="img_name_4" class="img-thumbnail mt-2" style="max-height: 150px;"
+                                     src="@($"/{Model.img_name_4 ?? "NoImage.jpg"}")"
+                                     onclick="showZoom(this.src)" />
+                            </div>
+                            <div class="col-md-4 mb-3" style="display:none;">
+                                <label asp-for="img5">Image 5</label>
+                                <input type="file" asp-for="img5" class="form-control" onchange="previewImage(event, 'img_name_5')" accept="image/*" />
+                                <span asp-validation-for="img5" class="text-danger"></span>
+                                <img id="img_name_5" class="img-thumbnail mt-2" style="max-height: 150px;"
+                                     src="@($"/{Model.img_name_5 ?? "NoImage.jpg"}")"
+                                     onclick="showZoom(this.src)" />
+                            </div>
+                            <div class="col-md-4 mb-3" style="display:none;">
+                                <label asp-for="img6">Image 6</label>
+                                <input type="file" asp-for="img6" class="form-control" onchange="previewImage(event, 'img_name_6')" accept="image/*" />
+                                <span asp-validation-for="img6" class="text-danger"></span>
+                                <img id="img_name_6" class="img-thumbnail mt-2" style="max-height: 150px;"
+                                     src="@($"/{Model.img_name_6 ?? "NoImage.jpg"}")"
+                                     onclick="showZoom(this.src)" />
+                            </div>
+                        </div>
+
+                        <!-- Boolean fields -->
+                        <div class="row mb-4">
+                            <div class="col-md-2 form-check" style="display:none;">
+                                <input asp-for="is_pkd" class="form-check-input" />
+                                <label asp-for="is_pkd" class="form-check-label"></label>
+                            </div>
+                            <div class="col-md-2 form-check" style="display:none;">
+                                <input asp-for="is_shop" class="form-check-input" />
+                                <label asp-for="is_shop" class="form-check-label"></label>
+                            </div>
+                            <div class="col-md-2 form-check" style="display:none;">
+                                <input asp-for="is_arv" class="form-check-input" />
+                                <label asp-for="is_arv" class="form-check-label"></label>
+                            </div>
+                            <div class="col-md-2 form-check" style="display:none;">
+                                <input asp-for="is_po" class="form-check-input" />
+                                <label asp-for="is_po" class="form-check-label"></label>
+                            </div>
+                            <div class="col-md-2 form-check">
+                                <input asp-for="status" class="form-check-input" />
+                                <label asp-for="status" class="form-check-label">Active</label>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row mb-12">
+                            <div class="col-md-8">
+                                <label for="d1" class="form-label">Description </label>
+                                <textarea asp-for="prod_desc" id="prod_desc" class="form-control" rows="15"></textarea>
+                                <span asp-validation-for="prod_desc" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Title fields (t1 to t5) -->
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label asp-for="t1" class="form-label">Title 1</label>
+                                <input asp-for="t1" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label for="d1" class="form-label">Description 1</label>
+                                <textarea asp-for="d1" id="d1" class="form-control" rows="15"></textarea>
+                                <span asp-validation-for="d1" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label asp-for="t2" class="form-label">Title 2</label>
+                                <input asp-for="t2" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label for="d2" class="form-label">Description 2</label>
+                                <textarea asp-for="d2" id="d2" class="form-control" rows="15"></textarea>
+                                <span asp-validation-for="d2" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label asp-for="t3" class="form-label">Title 3</label>
+                                <input asp-for="t3" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label for="d3" class="form-label">Description 3</label>
+                                <textarea asp-for="d3" id="d3" class="form-control" rows="15"></textarea>
+                                <span asp-validation-for="d3" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label asp-for="t4" class="form-label">Title 4</label>
+                                <input asp-for="t4" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label for="d4" class="form-label">Description 4</label>
+                                <textarea asp-for="d4" id="d4" class="form-control" rows="15"></textarea>
+                                <span asp-validation-for="d4" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label asp-for="t5" class="form-label">Title 5</label>
+                                <input asp-for="t5" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="row mb-12" style="display:none;">
+                            <div class="col-md-8">
+                                <label for="d5" class="form-label">Description 5</label>
+                                <textarea asp-for="d5" id="d5" class="form-control" rows="15"></textarea>
+                                <span asp-validation-for="d5" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-success px-4">@((Model.pid == 0) ? "Add" : "Update") Product</button>
+                            <a asp-action="Index" class="btn btn-danger ms-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+ 
+
+<script src="https://cdn.ckeditor.com/ckeditor5/12.0.0/classic/ckeditor.js"></script>
+@await Html.PartialAsync("_DatatableScript")
+@await Html.PartialAsync("_DropdownSearch")
+@await Html.PartialAsync("_Sweetalert")
+@* @await Html.PartialAsync("_DatePicker") *@
+@await Html.PartialAsync("_ValidationScriptsPartial") 
+<script>
+    ClassicEditor.create(document.querySelector('#prod_desc'), { height: '300px' }).then(editor => { editor.ui.view.editable.element.style.height = '300px'; }).catch(error => console.error(error));
+    ClassicEditor.create(document.querySelector('#d1'), { height: '300px' }).then(editor => { editor.ui.view.editable.element.style.height = '300px'; }).catch(error => console.error(error));
+    ClassicEditor.create(document.querySelector('#d2'), { height: '300px' }).then(editor => { editor.ui.view.editable.element.style.height = '300px'; }).catch(error => console.error(error));
+    ClassicEditor.create(document.querySelector('#d3'), { height: '300px' }).then(editor => { editor.ui.view.editable.element.style.height = '300px'; }).catch(error => console.error(error));
+    ClassicEditor.create(document.querySelector('#d4'), { height: '300px' }).then(editor => { editor.ui.view.editable.element.style.height = '300px'; }).catch(error => console.error(error));
+    ClassicEditor.create(document.querySelector('#d5'), { height: '300px' }).then(editor => { editor.ui.view.editable.element.style.height = '300px'; }).catch(error => console.error(error));
+</script>
+<script>
+    // Initialize Select2 dropdown with a placeholder and allow clearing the selection
+    $('.select2').select2({ placeholder: "🔍Select an Option", allowClear: true });
+    let URL_DROPDOWN_LIST =  `/common/get-master-dropdown`;
+    let URL_LIST = `/common/master-reports`;
+    
+    $(function () {
+        @if (TempData["Error"] != null)
+        {
+            <text> showErrorLog(`@SysConstants.ERROR_HEADER`, '@TempData["Error"]'); </text>
+        } 
+    });
+
+
+    function Bind_product_code(){
+        var mst_key_detail = true;
+        let mst_key="GET_CATEGORY_LIST";
+        let id=$('#cat_id').val();
+        let pid = $('#pid').val();
+        if(id > 0 && pid == 0)
+        { debugger;
+            showLoader();
+            $.ajax({
+                url: URL_LIST + `?id=${id}&mst_key=${mst_key}&mst_key_detail=${mst_key_detail}`,
+                method: 'GET',
+                contentType: 'application/json',
+                success: function (response) {
+                    debugger;
+
+                    hideLoader();
+                     if (response.success === true ) {
+                         const dataArray = JSON.parse(response.data) || [];
+                         const data = dataArray[0] || {};
+                        $('#prod_code').val(data.prod_code);
+                     }  
+                },
+                error: function (res_error) {
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+                }
+            });
+        }
+    }
+    
+ 
+
+</script>

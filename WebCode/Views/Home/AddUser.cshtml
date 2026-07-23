@@ -1,0 +1,338 @@
+﻿@model AddUpdateUserRequest
+
+@{
+    ViewData["Title"] = "User Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .certificatopm img {
+        border: 10px solid #ececec;
+    }
+</style>
+<!-- BREADCRUMB AREA START -->
+<div class="ltn__breadcrumb-area text-left bg-image " data-bs-bg="/img/bg/14.png">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ltn__breadcrumb-inner">
+                    <h1 class="page-title" style="color:#fff;">Create User </h1>
+                    <div class="ltn__breadcrumb-list">
+                        <ul style="color:#fff;">
+                            <li style="color:#fff;"><a href="/"><span class="ltn__secondary-color"><i class="fas fa-home"></i></span> Home</a> <span class="fa fa-angle-right"></span></li>
+                            <li style="color:#fff;"> Create User  </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content --> 
+<section class="container my-4">
+
+    <div class="card shadow-sm border-0 mb-4">
+    </div>
+
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body">
+            <div class="card-body bg-primary text-white rounded d-flex align-items-center justify-content-between">
+                <h4 class="mb-0 fw-semibold text-white">
+                    <i class="fa fa-user-plus me-2"></i> User Details
+                </h4>
+                <span class="small opacity-75">Register new user into the system</span>
+            </div>
+            <form asp-action="AddUser" asp-controller="home" method="post"
+                  id="FormSubmit" autocomplete="off" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                
+                <div class="row mb-3" style="margin-top:30px;">
+                    <div class="col-md-3">
+                        <label asp-for="name" class="form-label"></label>
+                        <input asp-for="name" class="form-control" />
+                        <span asp-validation-for="name" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="email_id" class="form-label"></label>
+                        <input asp-for="email_id" class="form-control" />
+                        <span asp-validation-for="email_id" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-2">
+                        <label asp-for="mobile" class="form-label"> </label>
+                        <input asp-for="mobile" class="form-control" maxlength="10" onkeypress="return onlyInteger(event)" />
+                        <span asp-validation-for="mobile" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-2">
+                        <label asp-for="gender" class="form-label"></label>
+                        <select asp-for="gender" class="form-control">
+                            <option value="">@SysConstants.DROPDOWN_DEFAULT</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label asp-for="dob" class="form-label"></label>
+                        <input asp-for="dob" class="form-control" type="text" />
+                        <span asp-validation-for="dob" class="text-danger"></span>
+                    </div>
+                </div>
+
+
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label asp-for="address" class="form-label"></label>
+                        <textarea asp-for="address" class="form-control" rows="2"></textarea>
+                        <span asp-validation-for="address" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="state_id" class="form-label"></label>
+                        <select asp-for="state_id" asp-items="ViewBag.StateList"
+                                onchange="DistrictSelect()" class="form-control select2">
+                            <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                        </select>
+                        <span asp-validation-for="state_id" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-2">
+                        <label asp-for="dist_id" class="form-label"></label>
+                        <select id="dist_id" name="dist_id" asp-items="ViewBag.DistrictList" class="form-control select2">
+                            <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label asp-for="city" class="form-label"></label>
+                        <input asp-for="city" class="form-control" />
+                    </div>
+                    <div class="col-md-2">
+                        <label asp-for="pin_code" class="form-label"></label>
+                        <input asp-for="pin_code" class="form-control" maxlength="6" />
+                        <span asp-validation-for="pin_code" class="text-danger"></span>
+                    </div>
+                </div>
+
+
+                <!-- 🏦 Bank Details -->
+                <h6 class="mb-3 border-bottom pb-2 text-primary">
+                    <i class="fas fa-university me-2"></i> Bank Details & Nominee
+                </h6>
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label asp-for="bank_id" class="form-label"></label>
+                        <select id="bank_id" name="bank_id" asp-items="ViewBag.BankList" class="form-control select2">
+                            <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="branch" class="form-label"></label>
+                        <input asp-for="branch" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="account_no" class="form-label"></label>
+                        <input asp-for="account_no" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="ac_type" class="form-label"></label>
+                        <select asp-for="ac_type" class="form-control">
+                            <option value="">@SysConstants.DROPDOWN_DEFAULT</option>
+                            <option value="Saving">Saving</option>
+                            <option value="Current">Current</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-3">
+                        <label asp-for="ifsc" class="form-label"></label>
+                        <input asp-for="ifsc" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="pan_no" class="form-label"></label>
+                        <input asp-for="pan_no" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="nom_name" class="form-label"></label>
+                        <input asp-for="nom_name" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="nom_rela" class="form-label"></label>
+                        <input asp-for="nom_rela" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="row mb-3 d-none">
+                    <div class="col-md-4">
+                        <label asp-for="gst_no" class="form-label"></label>
+                        <input asp-for="gst_no" class="form-control" />
+                    </div>
+                </div>
+
+                <!-- 🔒 Nominee & Security -->
+                <h6 class="mb-3 border-bottom pb-2 text-primary">
+                    @*  <i class="fa fa-handshake me-2"></i> Sponsor Details & *@ <i class="fa fa-lock me-2"></i> Security
+                </h6>
+                <div class="row mb-3">
+                    <div class="col-md-3 d-none">
+                        <label class="form-label">Sponsor ID</label>
+                        <input asp-for="sponsor_user_id" class="form-control"
+                               onchange="GetSponsorName()" value="AGMC0001" />
+                        <span asp-validation-for="sponsor_user_id" class="text-danger"></span>
+                        <span id="sponsor_name"></span>
+                    </div>
+                    <div class="col-md-2 d-none">
+                        <label class="form-label">Left/Right</label>
+                        <select asp-for="p_side" class="form-control">
+                            <option value="">@SysConstants.DROPDOWN_DEFAULT</option>
+                            <option value="L" selected>Left</option>
+                            <option value="R">Right</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="password" class="form-label">Password</label>
+                        <input asp-for="password" class="form-control" type="password" />
+                        <span asp-validation-for="password" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label invisible">Action</label>
+                        <div class="text-end">
+                            <button id="btnsubmit" type="submit" class="btn btn-success"
+                                    onclick="confirmSubmission(event)">
+                                Submit
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+            <div class="clearfix"></div>
+            <hr />
+        </div>
+    </div>
+</section>
+
+
+@section Scripts {
+    <script src="~/js/jquery-3.7.1.min.js"></script>
+    @await Html.PartialAsync("_DropdownSearch")
+    @await Html.PartialAsync("_DatePicker")
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <input type="hidden" id="tempSuccess" value="@TempData["Success"]" />
+    <input type="hidden" id="tempError" value="@TempData["Error"]" />
+    <script>
+
+        $(document).on('input', '#user_id, #password, #tran_password, #mobile, #email_id, #account_no, #ifsc, #pan_no, #aadhar_no, #gst_no, #pin_code', function () {
+            this.value = this.value.replace(/\s/g, '');
+        });
+
+
+
+        $(function () {
+
+          //$('.select2').select2({ placeholder: "🔍Select an Option", allowClear: true })
+            const formatDate = d => d.toLocaleDateString('en-GB').split('/').join('-');
+            const today = new Date();
+            $('#dob').val(formatDate(today));
+            $('#dob').datetimepicker({ timepicker: false, format: 'd-m-Y' });
+
+            /* ===========================
+               TempData Messages
+            ============================ */
+            const successMsg = $('#tempSuccess').val();
+            const errorMsg = $('#tempError').val();
+            if (successMsg) {
+                showSuccessMessage('@SysConstants.SUCCESS_HEADER', successMsg);
+            }
+
+            if (errorMsg) {
+                showErrorLog('@SysConstants.ERROR_HEADER', errorMsg);
+            }
+        });
+
+        /* ===========================
+           Submit Confirmation
+        ============================ */
+        function confirmSubmission(event) {
+            event.preventDefault();
+            Swal.fire({
+                icon: 'question',
+                title: '⚠️ Are you sure you want to continue?',
+                html: `
+                    <div style="text-align:left; white-space:pre-wrap; font-size:16px;">
+                        <strong>Do you want to submit the user details?</strong>
+                    </div>`,
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                width: '35%'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    document.getElementById('FormSubmit').submit();
+                }
+            });
+        }
+
+        /* ===========================
+           Sponsor Name Fetch
+        ============================ */
+        function GetSponsorName() {
+            const userId = $('#sponsor_user_id').val();
+            const $name = $('#sponsor_name');
+
+            if (!userId) {
+                $name.text('').css('color', '');
+                return;
+            }
+
+            $name.text('Loading...').css('color', 'blue');
+            $.get('/common/master-reports', {
+                mst_key: 'GET_BASIC_USER_DATA',
+                user_id: userId
+            })
+            .done(res => {
+                const data = (JSON.parse(res.data || '[]')[0]) || {};
+                if (data.name) {
+                    $name.text(data.name).css('color', 'blue');
+                } else {
+                    $name.text('Invalid Sponsor Name!').css('color', 'red');
+                }
+            })
+            .fail(() => $name.text('').css('color', ''));
+        }
+
+        /* ===========================
+           District Dropdown
+        ============================ */
+        function DistrictSelect() {
+            const stateId = $('#state_id').val();
+            const $dist = $('#dist_id');
+            const defaultOpt = '<option value="0">🔍 Select District</option>';
+
+            if (!stateId || stateId == 0) {
+                $dist.html(defaultOpt);
+                return;
+            }
+            $dist.html('<option value="0">Loading...</option>');
+            $.get('/common/get-master-dropdown', {
+                mst_key: 'GET_DISTRICT_LIST',
+                id: stateId
+            })
+            .done(res => {
+                const options = (res?.data || [])
+                    .map(x => `<option value="${x.value}">${x.text}</option>`)
+                    .join('');
+                $dist.html(defaultOpt + options);
+            })
+            .fail(() => $dist.html(defaultOpt));
+        }
+    </script>
+
+}
+
+

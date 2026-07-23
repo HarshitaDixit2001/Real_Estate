@@ -1,0 +1,12 @@
+D:\Rahul\agmcgroup\AppModels\bin\Release\net8.0\AppModels.deps.json
+D:\Rahul\agmcgroup\AppModels\bin\Release\net8.0\AppModels.dll
+D:\Rahul\agmcgroup\AppModels\bin\Release\net8.0\AppModels.pdb
+D:\Rahul\agmcgroup\AppModels\obj\Release\net8.0\AppModels.csproj.AssemblyReference.cache
+D:\Rahul\agmcgroup\AppModels\obj\Release\net8.0\AppModels.GeneratedMSBuildEditorConfig.editorconfig
+D:\Rahul\agmcgroup\AppModels\obj\Release\net8.0\AppModels.AssemblyInfoInputs.cache
+D:\Rahul\agmcgroup\AppModels\obj\Release\net8.0\AppModels.AssemblyInfo.cs
+D:\Rahul\agmcgroup\AppModels\obj\Release\net8.0\AppModels.csproj.CoreCompileInputs.cache
+D:\Rahul\agmcgroup\AppModels\obj\Release\net8.0\AppModels.dll
+D:\Rahul\agmcgroup\AppModels\obj\Release\net8.0\refint\AppModels.dll
+D:\Rahul\agmcgroup\AppModels\obj\Release\net8.0\AppModels.pdb
+D:\Rahul\agmcgroup\AppModels\obj\Release\net8.0\ref\AppModels.dll

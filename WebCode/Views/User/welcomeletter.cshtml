@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "welcomeletter";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<!-- Breadcrumb -->
+<section class="content-header d-flex justify-content-between align-items-center py-2 border-bottom">
+    <h4 class="mb-0 fw-semibold text-secondary">
+        <i class="fa fa-list me-2 text-muted"></i>Welcome Letter
+    </h4>
+</section>
+<div class="clearfix"></div>
+<br />
+
+
+<div id="printArea" class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-12 col-md-12">
+
+            <!-- PDF Page -->
+            <div class="bg-white border px-5 py-4 shadow-sm" style="font-family: 'Times New Roman', serif;">
+
+                <!-- Title -->
+                <h4 class="text-center fw-bold mb-4">
+                    Welcome to the AGMC Family!
+                </h4>
+
+                <!-- Content -->
+                <p class="text-justify mb-3">
+                    On behalf of <strong>AGMC – Amrit Ganga Multi Trade & Construction LLP</strong>,
+                    we extend a warm and heartfelt welcome to you. We are delighted to have you
+                    as a valued member of the AGMC family and sincerely thank you for placing your
+                    trust in us.
+                </p>
+
+                <p class="text-justify mb-3">
+                    At AGMC, our vision is to transform your dream home into a beautiful reality
+                    through quality construction, innovative planning, and a strong commitment
+                    to excellence.
+                </p>
+
+                <p class="text-justify mb-3">
+                    Your association with AGMC marks the beginning of a long-term relationship
+                    built on transparency, reliability, and customer satisfaction. We are proud
+                    to share that many exciting residential and commercial projects are planned
+                    for the near future, designed to offer modern living spaces, strong investment
+                    value, and sustainable development.
+                </p>
+
+                <p class="text-justify mb-4">
+                    We encourage you to stay connected with us and be a part of our growing journey.
+                    Together, let us build not just structures, but trust, comfort, and a brighter future.
+                </p>
+
+                <!-- Signature -->
+                <div class="mt-5">
+                    <p class="mb-1">With thanks & regards,</p>
+                    <p class="fw-bold mb-1">Amrit Ganga Multi Trade & Construction LLP</p>
+                    <p class="mb-0">Website: <span class="fw-semibold">www.agmcgroups.com</span></p>
+                </div>
+
+            </div>
+            <!-- End PDF Page -->
+
+        </div>
+    </div>
+</div>
+
+<div class="container my-3 text-end">
+    <button onclick="printWelcome()" class="btn btn-outline-primary btn-sm">
+        🖨️ Print Welcome Letter
+    </button>
+</div>
+<script>
+    function printWelcome() {
+        const printContent = document.getElementById("printArea").innerHTML;
+        const originalContent = document.body.innerHTML;
+
+        document.body.innerHTML = printContent;
+        window.print();
+        document.body.innerHTML = originalContent;
+        location.reload();
+    }
+</script>

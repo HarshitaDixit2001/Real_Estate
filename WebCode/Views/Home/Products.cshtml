@@ -1,0 +1,117 @@
+﻿@model List<ProductViewModel>
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <h2 class="fw-bold mb-4 text-center">
+        @ViewBag.cat_name?.ToString().Replace("_", " ")
+    </h2>
+
+    <div class="row g-3">
+        <!-- Product Card -->
+        @{
+            Random rnd = new Random();
+        }
+        @for (int i = 0; i < Model.Count; i += 4)
+        {
+            @foreach (var product in Model.Skip(i).Take(4))
+            {
+                var imgPath = !string.IsNullOrEmpty(product.img1)
+                ? Url.Content($"~/images/{product.img1}")
+                : Url.Content($"~/images/product/product-{rnd.Next(1, 6)}.jpg");
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="product-card shadow-sm p-2">
+
+                        <div class="product-img">
+                            <a asp-controller="home" asp-action="ProdDetail"
+                               asp-route-pid="@product.pid"
+                               asp-route-size_id="@product.size_id"
+                               asp-route-color_id="@product.color_id">
+                                <img src="@imgPath" alt="@product.prod_name" class="img-fluid" loading="lazy">
+                            </a>
+                        </div>
+
+                        <h6 class="mt-2 mb-1 fw-semibold">
+                            @(product.prod_name.Length > 25 ? product.prod_name.Substring(0, 25) + "..." : product.prod_name)
+                        </h6>
+
+                        <!-- ⭐ Updated Price Layout -->
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <div class="small text-decoration-line-through text-danger">
+                                MRP: <i class="fa fa-inr"></i> @product.mrp
+                            </div>
+                            <div class="small text-secondary">
+                                Code: @product.prod_code
+                            </div>
+                           
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <div class="fw-bold">
+                                @SysConstants.M_BV: <i class="fa fa-inr"></i> @product.bv
+                            </div>
+                            <div class="fw-bold">
+                                DP: <i class="fa fa-inr"></i> @product.price
+                            </div>
+                        </div>
+
+
+                       
+
+                        <a href="javascript:void(0)" class="btn btn-dark w-100 mt-3 btn-add-cart"
+                           onclick="AddToCart(0, @product.pid, 1, '')">
+                            <i class="bi bi-cart-plus"></i> Add to Cart
+                        </a>
+
+                    </div>
+                </div> 
+            }
+        }
+    </div>
+</div>
+
+<style>
+    /* Product Card */
+    .product-card {
+        background: #fff;
+        border-radius: 12px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+    /* Bigger product image */
+    .product-img {
+        height: 260px; /* Increase image size */
+        overflow: hidden;
+        border-radius: 10px;
+        background: #f8f9fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .product-img img {
+            height: 100%;
+            width: auto;
+            object-fit: contain; /* Keeps image clean */
+            transition: transform 0.3s ease;
+        }
+
+    .product-card:hover img {
+        transform: scale(1.1);
+    }
+
+    /* Add to cart button */
+    .btn-add-cart {
+        border-radius: 8px;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+</style>

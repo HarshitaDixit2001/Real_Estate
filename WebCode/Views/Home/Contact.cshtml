@@ -1,0 +1,175 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- BREADCRUMB AREA START -->
+<div class="ltn__breadcrumb-area text-left bg-image " data-bs-bg="/img/bg/14.png">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ltn__breadcrumb-inner">
+                    <h1 class="page-title" style="color:#fff;">Contact Us </h1>
+                    <div class="ltn__breadcrumb-list">
+                        <ul style="color:#fff;">
+                            <li style="color:#fff;"><a asp-action="index" asp-controller="home"><span class="ltn__secondary-color"><i class="fas fa-home"></i></span> Home</a> <span class="fa fa-angle-right"></span></li>
+                            <li style="color:#fff;"> Contact Us  </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- BREADCRUMB AREA END -->
+<!-- CONTACT ADDRESS AREA START -->
+<div class="ltn__contact-address-area mb-90">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="ltn__contact-address-item ltn__contact-address-item-3 box-shadow">
+                    <div class="ltn__contact-address-icon">
+                        <img src="/img/icons/10.png" alt="Icon Image">
+                    </div>
+                    <h3>Email Address</h3>
+                    <p>
+                        @SysConstants.COM_EMAIL <br>
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="ltn__contact-address-item ltn__contact-address-item-3 box-shadow">
+                    <div class="ltn__contact-address-icon">
+                        <img src="/img/icons/11.png" alt="Icon Image">
+                    </div>
+                    <h3>Phone Number</h3>
+                    <p> @SysConstants.COM_CONTACT</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="ltn__contact-address-item ltn__contact-address-item-3 box-shadow">
+                    <div class="ltn__contact-address-icon">
+                        <img src="/img/icons/12.png" alt="Icon Image">
+                    </div>
+                    <h3>Office Address</h3>
+                    <p>
+                        Shiv Dham, Near Syndicate Gate, Block No.-201, Adityapur Dist-Seraikela Kharsawan 831013
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- CONTACT ADDRESS AREA END -->
+<!-- CONTACT MESSAGE AREA START -->
+<div class="ltn__contact-message-area mb-120 mb--100">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ltn__form-box contact-form-box box-shadow white-bg">
+                    <h4 class="title-2">Get A Quote</h4>
+                    <form id="SubmitForm">
+                        <div class="form-group colum-row row">
+                            <div class="col-sm-6 sm-padding">
+                                <label>Enter Full Name <strong class="text-danger">*</strong> </label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="Enter Full Name">
+                            </div>
+                            <div class="col-sm-6 sm-padding">
+                                <label> Enter Email </label>
+                                <input type="email" id="email_id" name="email_id" class="form-control" placeholder="Your Email">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-sm-12 sm-padding">
+                                <label> Enter Phone <strong class="text-danger">*</strong></label>
+                                <input type="text" id="mobile" name="mobile" class="form-control"
+                                       maxlength="10" onkeypress="return onlyInteger(event)" placeholder="Phone">
+                            </div>
+
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <label> Enter Message  <strong class="text-danger">*</strong> </label>
+                                <textarea id="msg" name="msg" class="form-control" rows="7"
+                                          placeholder="Write your message" style="height: 80px;"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" id="saveBtn" class="btn btn-success default-btn tw-mt-30 btn-theme-colored btn-flat mr-5"
+                                style="cursor:pointer;background:#fd6d09;color:#fff; border-radius:50px;">
+                            Send Message
+                        </button>
+                       @*  <asp:Button ID="btn_ctt" runat="server" OnClick="btn_ctt_Click" class="btn btn-success default-btn tw-mt-30 btn-theme-colored btn-flat mr-5" Text="Send Message" style="cursor:pointer;background:#fd6d09;color:#fff; border-radius:50px;" /> *@
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<hr />
+<!-- CONTACT MESSAGE AREA END -->
+<!-- GOOGLE MAP AREA START -->
+<div class="google-map mb-120">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27972.530584711956!2d86.1624735!3d22.7809865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f5e4bb980c8de1%3A0xeb441d8f4c69e213!2sAdityapur%2C%20Jamshedpur%2C%20Jharkhand%20831013!5e1!3m2!1sen!2sin!4v1765894413162!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<!-- GOOGLE MAP AREA END -->
+<script src="~/js/jquery-3.7.1.min.js"></script>
+
+
+
+@await Html.PartialAsync("_Sweetalert")
+<script>
+
+    $('#SubmitForm').submit(function (e) {
+        e.preventDefault();
+
+        var errors = [];
+        var name = $('#name').val().trim(); 
+        var mobile = $('#mobile').val().trim();
+        var message = $('#msg').val().trim();
+
+        if (name === '') { errors.push("Please enter your name."); }  
+        if (mobile === '') {  errors.push("Please enter your mobile number."); }
+        else {
+            if (!/^[0-9]{10}$/.test(mobile)) {  errors.push("Mobile number must be exactly 10 digits."); }
+            else if (!/^[6-9][0-9]{9}$/.test(mobile)) {  errors.push("Please enter a valid 10-digit Indian mobile number."); }
+        }
+        if (message === '') { errors.push("Please enter your message."); }
+
+        if (errors.length > 0) { showErrorLog(`@SysConstants.ERROR_HEADER`, errors.join('<br>')); return; }
+
+        const formData = new FormData(this);
+        formData.set("enquiry_from", "Contact-Site");
+ 
+        showLoader();
+        $.ajax({
+            url: '/print/appointment-save',
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                hideLoader();
+                if(response.success == true ){
+                    showToastSuccess("Thank you for contacting us! Your enquiry has been submitted successfully. Our team will get in touch with you shortly.");
+                    showSuccessMessage(`@SysConstants.SUCCESS_HEADER`, "Thank you for contacting us! Your enquiry has been submitted successfully. Our team will get in touch with you shortly.");
+                    $('#SubmitForm')[0].reset();
+                }else{
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, response.message);
+                }
+            },
+            error: function (res_error) {
+               showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+            }
+        });
+    });
+</script>
+
+
+@await Html.PartialAsync("_DatePicker")
+<script>
+    $(function () {
+        const formatDate = date => date.toLocaleDateString('en-GB').split('/').join('-');
+        $('#visit_date').datetimepicker({ timepicker: false, format: 'd-m-Y' });
+    });
+</script>

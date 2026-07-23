@@ -1,0 +1,167 @@
+﻿@{
+    ViewData["Title"] = "appointment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!-- Inner Area -->
+<!-- BREADCRUMB AREA START -->
+<div class="ltn__breadcrumb-area text-left bg-image " data-bs-bg="/img/bg/14.png">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ltn__breadcrumb-inner">
+                    <h1 class="page-title" style="color:#fff;">Book Site Visit </h1>
+                    <div class="ltn__breadcrumb-list">
+                        <ul style="color:#fff;">
+                            <li style="color:#fff;"><a asp-action="index" asp-controller="home"><span class="ltn__secondary-color"><i class="fas fa-home"></i></span> Home</a> <span class="fa fa-angle-right"></span></li>
+                            <li style="color:#fff;">Book Site Visit  </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- BREADCRUMB AREA END -->
+
+<div class="contact-wrapper pt-0">
+    <div class="contact-cards">
+    </div>
+    <div class="container">
+        <div class="contact-inputs mt-50">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="contact-details">
+                        <img src="/img/book-img-11.png" class="img-fluid" />
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="contact-form">
+                        <form id="SubmitForm">
+                            <h2 class="contact-d-head">Book Site Visit </h2>
+                            <div class="row">
+
+                                <div class="col-lg-6">
+                                    <label>Enter Full Name <strong class="text-danger">*</strong> </label>
+                                    <input type="text" id="name" name="name" class="form-control" placeholder="Enter Full Name"  >
+                                </div>
+                                <div class="col-lg-6">
+                                    <label>Date Of Site Visit <strong class="text-danger">*</strong> </label>
+                                    <input type="text" id="visit_date" name="visit_date" class="form-control" placeholder="Date Of Site Visit"  >
+                                </div>
+                                
+                                <div class="col-lg-6">
+                                    <label> Enter Phone <strong class="text-danger">*</strong></label>
+                                    <input type="text" id="mobile" name="mobile" class="form-control"
+                                           maxlength="10" onkeypress="return onlyInteger(event)" placeholder="Phone"  >
+                                </div>
+                                <div class="col-lg-6">
+                                    <label> Enter Email </label>
+                                    <input type="email" id="email_id" name="email_id" class="form-control" placeholder="Your Email">
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <label> Select State <strong class="text-danger">*</strong> </label>
+                                    <select id="state" id="state" asp-items="ViewBag.StateList" class="form-control select2">
+                                        <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label> Enter city </label>
+                                    <input type="text" id="city" name="city" class="form-control" placeholder="Enter city">
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <label> Enter Address</label>
+                                    <textarea id="address" name="address" rows="4" class="form-control" 
+                                    placeholder="Enter address" style="height: 80px;"></textarea>
+                                </div>
+                                <div class="col-lg-12">
+                                    <label> Enter Message/Comments <strong class="text-danger">*</strong> </label>
+                                    <textarea id="msg" name="msg" class="form-control" rows="7" 
+                                    placeholder="Write your message" style="height: 80px;"></textarea>
+                                </div>
+                                <div class="col-lg-12">
+                                    <button type="submit" id="saveBtn" class="btn gauto-theme-btn btncle">Book Appointment</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<script src="~/js/jquery-3.7.1.min.js"></script>
+ 
+
+@await Html.PartialAsync("_Sweetalert")
+<script> 
+    $('#SubmitForm').submit(function (e) {
+        e.preventDefault();
+
+        var errors = []; 
+        var name = $('#name').val().trim();
+        var visitDate = $('#visit_date').val().trim();
+        var mobile = $('#mobile').val().trim();
+        var message = $('#msg').val().trim();
+
+        if (name === '') { errors.push("Please enter your name."); } 
+        if (visitDate === '') { errors.push("Please select a visit date."); } 
+        if($('#state').val() == "0"){ errors.push("Please select state."); } 
+        if (mobile === '') {  errors.push("Please enter your mobile number."); } 
+        else {
+            if (!/^[0-9]{10}$/.test(mobile)) {  errors.push("Mobile number must be exactly 10 digits."); } 
+            else if (!/^[6-9][0-9]{9}$/.test(mobile)) {  errors.push("Please enter a valid 10-digit Indian mobile number."); }
+        } 
+        if (message === '') { errors.push("Please enter your message."); }
+
+        if (errors.length > 0) { showErrorLog(`@SysConstants.ERROR_HEADER`, errors.join('<br>')); return; }
+
+        const formData = new FormData(this);  
+        formData.set("enquiry_from", "Book-Site-Visit");
+
+        var stateName = $('#state option:selected').text();
+        if($('#state').val() == "0"){
+            stateName= '';
+        } 
+        formData.set("state", stateName);
+
+        showLoader();
+        $.ajax({
+            url: '/print/appointment-save',
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) { 
+                hideLoader();
+                if(response.success == true ){ 
+                    showToastSuccess("Your enquiry has been submitted successfully. Our team will contact you shortly.");
+                    showSuccessMessage(`@SysConstants.SUCCESS_HEADER`, "Your enquiry has been submitted successfully. Our team will contact you shortly.");
+                    $('#SubmitForm')[0].reset();  
+                }else{
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, response.message);
+                }
+            },
+            error: function (res_error) { 
+               showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+            }
+        });
+    }); 
+</script>
+
+
+@await Html.PartialAsync("_DatePicker")
+
+
+<script>
+    $(function () {
+        const formatDate = date => date.toLocaleDateString('en-GB').split('/').join('-'); 
+        $('#visit_date').datetimepicker({ timepicker: false, format: 'd-m-Y' });
+    });
+</script>
+

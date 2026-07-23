@@ -1,0 +1,331 @@
+﻿@{
+    ViewData["Title"] = "Plot Management";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Breadcrumb -->
+<section class="content-header d-flex justify-content-between align-items-center py-2 border-bottom">
+    <h4 class="mb-0 fw-semibold text-secondary">
+        <i class="fa fa-list me-2 text-muted"></i>Plot Add / Update
+    </h4>
+    <a asp-controller="plot" asp-action="plot-list" class="btn btn-sm btn-outline-success"> Plot Details </a>
+</section>
+<div class="clearfix"></div>
+<br />
+<!-- Main Content -->
+<section class="content">
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form id="SubmitForm">
+                <input type="hidden" id="plot_id" name="plot_id" value="0" /> 
+                <!-- ================= ROW 1 ================= -->
+                <div class="row g-3 mb-3">
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Project Name <span class="text-danger">*</span>
+                        </label>
+                        <select id="project_id" name="project_id" asp-items="ViewBag.ProjectList"
+                                onchange="PhaseSelect(0)" class="form-control select2">
+                            <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Phase Name <span class="text-danger">*</span>
+                        </label>
+                        <select id="phase_id" name="phase_id" onchange="AreaSelect(0)" class="form-control select2">
+                            <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Area Name <span class="text-danger">*</span>
+                        </label>
+                        <select id="area_id" name="area_id" class="form-control select2">
+                            <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Plot Name <span class="text-danger">*</span>
+                        </label>
+                        <input id="plot_name" name="plot_name" class="form-control" placeholder="Enter Plot Name" />
+                    </div>
+
+                </div>
+                
+                <!-- ================= ROW 2 ================= -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            Plot Size (Sq.Ft.) <span class="text-danger">*</span>
+                        </label>
+                        <input id="plot_size_sqft" name="plot_size_sqft" class="form-control"
+                               maxlength="9" onkeypress="return onlyInteger(event)" placeholder="Size" />
+                    </div>
+                    
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            Rate / Sq.Ft. <span class="text-danger">*</span>
+                        </label>
+                        <input id="rate_per_sqft" name="rate_per_sqft" class="form-control"
+                               maxlength="9" onkeypress="return onlyDecimal(event)" placeholder="Rate" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            Total Amount <span class="text-danger">*</span>
+                        </label>
+                        <input id="total_amount" name="total_amount" class="form-control"
+                               maxlength="9" onkeypress="return onlyDecimal(event)" readonly placeholder="Total" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            Booking Amount <span class="text-danger">*</span>
+                        </label>
+                        <input id="booking_amount" name="booking_amount" class="form-control"
+                               maxlength="9" onkeypress="return onlyDecimal(event)" placeholder="Booking" />
+                    </div>
+
+                     <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            Booking BV <span class="text-danger">*</span>
+                        </label>
+                        <input id="booking_bv" name="booking_bv" class="form-control"
+                               maxlength="9" onkeypress="return onlyDecimal(event)" placeholder="Booking BV" />
+                    </div>
+
+                     <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            Total EMI BV <span class="text-danger">*</span>
+                        </label>
+                        <input id="emi_bv" name="emi_bv" class="form-control"
+                               maxlength="9" onkeypress="return onlyDecimal(event)" placeholder="EMI BV" />
+                    </div>
+
+
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">
+                            Plot Status
+                        </label>
+                        <select id="status" name="status" class="form-control">
+                            <option value="0">🔍 Select Status</option>
+                            <option value="1">🟢 Available</option>
+                           @*  <option value="2">🟠 Booked</option>
+                            <option value="3">🔵 Fully Paid</option> 
+                            <option value="4">🔴 Cancelled</option>*@
+                            <option value="5">⛔ Not for Sale</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" id="saveBtn" class="btn btn-primary w-100">
+                            <i class="fa fa-save me-1"></i> Save Plot
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+ 
+
+
+@await Html.PartialAsync("_DatatableScript")
+@await Html.PartialAsync("_Sweetalert")
+<script>
+    let token = "";
+    const URL_LIST = `/common/master-reports`;
+    const mst_key="GET_PLOT_LIST";
+
+    const isPositiveNumber = v => !isNaN(v) && parseFloat(v) > 0;
+    const getVal = id => parseFloat($('#' + id).val()) || 0;
+
+    const plot_id = window.location.pathname.split('/').pop();
+    $(function () { 
+        $('#plot_size_sqft, #rate_per_sqft').on('input', calculateTotal);
+
+        if(parseInt(plot_id)>0){ 
+            Get_Detail_By_Id(plot_id);
+        } 
+        token = "@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(ViewBag.Token?.ToString()))";
+    });
+
+
+    function calculateTotal() {
+        const size = getVal('plot_size_sqft');
+        const rate = getVal('rate_per_sqft'); 
+        $('#total_amount').val(size && rate ? (size * rate).toFixed(2) : '');
+    }
+
+    function Get_Detail_By_Id(plot_id) { 
+        showLoader();
+        $.ajax({
+            url: URL_LIST + `?mst_key=${mst_key}&id=${plot_id}`,
+            method: 'GET',
+            contentType: 'application/json',
+            headers: { 'Authorization': 'Bearer ' + token },
+            success: function (response) { 
+                debugger;
+
+                hideLoader();
+                if (response.success === true && response.token_valid === true) {
+                    const dataArray = JSON.parse(response.data) || [];
+                    const data = dataArray[0] || {};
+                    $('#plot_id').val(data.plot_id);
+                    $('#project_id').val(data.project_id);
+                     
+                    $('#plot_name').val(data.plot_name);
+                    $('#plot_size_sqft').val(data.plot_size_sqft);
+                    $('#rate_per_sqft').val(data.rate_per_sqft);
+                    $('#total_amount').val(data.total_amount);
+                    $('#booking_amount').val(data.booking_amount); 
+                    $('#booking_bv').val(data.booking_bv);
+                    $('#emi_bv').val(data.emi_bv);
+                    
+                    $('#status').val(data.status); 
+                    if(data.status =="2" || data.status =="3"){
+                        $('#project_id').prop('disabled', true);
+                        $('#phase_id').prop('disabled', true);
+                        $('#area_id').prop('disabled', true);
+                        $('#status').prop('disabled', true);
+
+                        $('#plot_name').prop('readonly', true);
+                        $('#plot_size_sqft').prop('readonly', true);
+                        $('#rate_per_sqft').prop('readonly', true);
+                        $('#booking_amount').prop('readonly', true);
+                    } 
+
+                    $('#saveBtn').text('Update'); 
+
+                    let phase_id =data.phase_id;
+                    let area_id =data.area_id;
+
+                    PhaseSelect(phase_id).then(function () {
+                        AreaSelect(area_id).then(function () {
+                        });
+                    });
+
+                 } else {
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, response.message);
+                 }
+            },
+            error: function (res_error) {
+                showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+            }
+        });
+    }
+
+
+    $('#SubmitForm').submit(function (e) {
+        e.preventDefault(); 
+        if($('#project_id').val().trim() === '0') {
+             showErrorLog(`@SysConstants.ERROR_HEADER`, "Project Name is required.");  return;
+        }
+        if($('#phase_id').val().trim() === '0') {
+             showErrorLog(`@SysConstants.ERROR_HEADER`, "Phase Name is required.");  return;
+        }
+        if($('#area_id').val().trim() === '0') {
+             showErrorLog(`@SysConstants.ERROR_HEADER`, "Area Name is required.");  return;
+        }
+        if($('#plot_name').val().trim() === '') {
+             showErrorLog(`@SysConstants.ERROR_HEADER`, "Plot is required.");  return;
+        }
+        if (!isPositiveNumber($('#plot_size_sqft').val())) {
+            showErrorLog(`@SysConstants.ERROR_HEADER`, "Plot size is required."); return;
+        }
+
+        if (!isPositiveNumber($('#rate_per_sqft').val())) {
+            showErrorLog(`@SysConstants.ERROR_HEADER`, "Rate per sqft is required."); return;
+        }
+
+        if (!isPositiveNumber($('#total_amount').val())) {
+            showErrorLog(`@SysConstants.ERROR_HEADER`, "Total amount is invalid."); return;
+        }
+ 
+
+        if (getVal('booking_amount') > getVal('total_amount')) {
+            showErrorLog(`@SysConstants.ERROR_HEADER`, "Booking amount cannot exceed total amount.");
+            return;
+        } 
+        const formData = new FormData(this); 
+        showLoader();
+        $.ajax({
+            url: '/plot/plot-save',
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                hideLoader();
+                if(response.success == true ){
+                     
+                    Swal.fire({
+                        icon: 'success',
+                        //title: 'Booking Successful',
+                        text: 'Data save successfully.',
+                        confirmButtonText: 'OK',
+                        confirmButtonColor: '#28a745',
+                        allowOutsideClick: false,   // 🔒 Prevent closing by clicking outside
+                        allowEscapeKey: false,      // 🔒 Prevent closing by pressing ESC
+                        allowEnterKey: false        // 🔒 Prevent auto-confirm with Enter
+                    }).then(() => { window.location.href = '/plot/plot-list'; });
+
+
+
+                    $('#SubmitForm')[0].reset();
+                    $('#saveBtn').text('Add');
+                    $('#phase_id').val(0);
+                }else{
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, response.message);
+                }
+            },
+            error: function (res_error) {
+               showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+            }
+        });
+    });
+
+
+
+    async function PhaseSelect(phase_id = 0) { 
+        const project_id = $('#project_id').val();
+        const $phase = $('#phase_id'); 
+        $phase.html(`<option value="0">@SysConstants.DROPDOWN_DEFAULT</option>`);
+        if (!project_id) return; 
+        const res = await $.get(`/common/get-master-dropdown?id=${project_id}&mst_key=GET_PHASE_LIST`); 
+        if (res?.data?.length) {
+            res.data.forEach(x =>
+                $phase.append(`<option value="${x.value}">${x.text}</option>`)
+            );
+        } 
+        $phase.val(phase_id).trigger('change');
+    }
+
+
+    async function AreaSelect(area_id = 0) { 
+        const phase_id = $('#phase_id').val();
+        const $area = $('#area_id'); 
+        $area.html(`<option value="0">🔍 Search Area</option>`);
+        if (!phase_id) return; 
+        const res = await $.get(`/common/get-master-dropdown?id=${phase_id}&mst_key=GET_AREA_LIST`); 
+        if (res?.data?.length) {
+            res.data.forEach(x =>
+                $area.append(`<option value="${x.value}">${x.text}</option>`)
+            );
+        } 
+        $area.val(area_id).trigger('change');
+    }
+     
+</script>

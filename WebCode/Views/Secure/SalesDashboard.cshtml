@@ -1,0 +1,337 @@
+﻿@{
+    ViewData["Title"] = "Sales Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+} 
+<!-- Breadcrumb -->
+<section class="content-header d-flex justify-content-between align-items-center py-2 border-bottom">
+    <h4 class="mb-0 fw-semibold text-secondary">
+        <i class="fa fa-list me-2 text-muted"></i>Sales Dashboard
+    </h4>
+</section>
+<div class="clearfix"></div>
+
+<div class="content">
+    <div class="row">
+        <div class="col-sm-2">
+            <input type="text" id="from_date" class="form-control" placeholder="From Date" />
+        </div>
+        <div class="col-sm-2">
+            <input type="text" id="to_date" class="form-control" placeholder="To Date" />
+        </div>
+        <div class="col-sm-2">
+            <button id="btnSearch" class="btn btn-primary"> <i class="fa fa-search"></i> Search  </button>
+        </div>
+    </div>
+    <hr />
+    <div class="clearfix"></div>
+
+    <!-- DASHBOARD CARDS : Place inside your existing layout -->
+    <div class="container-fluid py-3">
+        <div class="row g-4">
+
+            <!-- Booking Summary -->
+            <div class="col-xl-3 col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-1">Bookings</h6>
+                                <h3 class="fw-bold mb-0" id="booking_count">0</h3>
+                                <small class="text-primary fw-semibold">₹ <span id="booking_amount">0</span></small>
+                            </div>
+                            <div class="bg-primary-subtle text-primary rounded-circle p-3">
+                                <i class="fa fa-calendar-check fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMI Paid -->
+            <div class="col-xl-3 col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-1">EMI Paid</h6>
+                                <h3 class="fw-bold mb-0 text-success" id="emi_paid_count">0</h3>
+                                <small class="text-success fw-semibold">₹ <span id="emi_paid_amount">0</span></small>
+                            </div>
+                            <div class="bg-success-subtle text-success rounded-circle p-3">
+                                <i class="fa fa-circle-check fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMI Pending -->
+            <div class="col-xl-3 col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-1">EMI Pending</h6>
+                                <h3 class="fw-bold mb-0 text-danger" id="emi_pending_count">0</h3>
+                                <small class="text-danger fw-semibold">₹ <span id="emi_pending_amount">0</span></small>
+                            </div>
+                            <div class="bg-danger-subtle text-danger rounded-circle p-3">
+                                <i class="fa fa-clock fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Users -->
+            <div class="col-xl-3 col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted mb-1">Total Users</h6>
+                                <h3 class="fw-bold mb-0 text-dark" id="total_user">0</h3>
+                                <small class="text-muted">Registered Users</small>
+                            </div>
+                            <div class="bg-dark-subtle text-dark rounded-circle p-3">
+                                <i class="fa fa-users fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="clearfix"></div>
+    <hr />
+    <ul class="nav nav-tabs gray-tabs" id="myTab" role="tablist">
+        <li class="nav-item">
+            <a href="#tab10" onclick="GetSalesCollectionGraph()"
+               class="nav-link active" data-toggle="tab" role="tab">
+                📊 Booking & EMI Summary
+            </a>
+        </li>
+
+
+        <li class="nav-item d-none">
+            <a href="#tab13" onclick="FuncDayWiseSalesComparison()"
+               class="nav-link" data-toggle="tab" role="tab">
+                📅 Daily Sales Comparison
+            </a>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="tab10">
+            <div id="salesCollectionChart" style="width:100%;height:400px;"></div>
+        </div>
+        <div class="tab-pane fade" id="tab11">
+            <div id="categoryChart" style="width:100%;height:400px;"></div>
+        </div>
+        <div class="tab-pane fade" id="tab12">
+            <div id="productChart" style="width:100%;height:400px;"></div>
+        </div>
+        <div class="tab-pane fade" id="tab13">
+            <div id="day_wise_sales_comparison" style="width:100%;height:400px;"></div>
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+
+</div>
+
+
+
+
+@section Scripts {
+
+    @await Html.PartialAsync("_DatatableScript")
+    @await Html.PartialAsync("_DropdownSearch")
+    @await Html.PartialAsync("_Sweetalert")
+    @await Html.PartialAsync("_DatePicker")
+
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/highcharts-3d.js"></script>
+
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+    <script src="https://code.highcharts.com/highcharts-more.js"></script>
+    <script src="https://code.highcharts.com/modules/solid-gauge.js"></script>
+
+
+    <script>
+
+
+        let uid = '@User.FindFirst(System.Security.Claims.ClaimTypes.Sid)?.Value';
+        $('.select2').select2({ placeholder: "🔍Select an Option", allowClear: true });
+        $(function () {
+
+             const formatDate = date => date.toLocaleDateString('en-GB').split('/').join('-');
+
+             const today = new Date();
+             // Start of current month → year and month from today, day = 1
+             const startDateofMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+             $('#from_date').val(formatDate(startDateofMonth));
+             $('#to_date').val(formatDate(today));
+
+             $('#from_date, #to_date').datetimepicker({ timepicker: false, format: 'd-m-Y' });
+
+             GetSelesDashboard();
+
+             $('#btnSearch').on('click', function () {
+                 GetSelesDashboard();
+             });
+
+
+            // Tab Function
+            $('a[data-toggle="tab"]').on('show.bs.tab', function (e) {
+                localStorage.setItem('activeTab', $(e.target).attr('href'));
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if (activeTab) {
+
+                $('#myTab a[href="' + activeTab + '"]').tab('show');
+                if(activeTab =="#tab10"){  GetSalesCollectionGraph(); }
+                else if(activeTab =="#tab13"){ FuncDayWiseSalesComparison(); }
+            }
+            else{
+                GetSalesCollectionGraph();
+            }
+
+        });
+
+
+
+
+
+        function GetSalesCollectionGraph() {
+             let from_date = parseDate($('#from_date').val());
+             let to_date = parseDate($('#to_date').val());
+             uid =  uid;
+
+             let url = `/secure/get-sales-collection-graph?from_date=${from_date}&to_date=${to_date}&uid=${uid}`;
+             $.get(url, function (resp) {
+                 const jsonData = JSON.parse(resp.data) || [];
+
+                 const categories = jsonData.map(x => x.month_name);
+
+                 const booking_amount = jsonData.map(x => x.booking_amount);
+                 const emi_paid_amount = jsonData.map(x => x.emi_paid_amount);
+                 const emi_pending_amount = jsonData.map(x => x.emi_pending_amount);
+
+
+                 Highcharts.chart('salesCollectionChart', {
+                     chart: { type: 'column' },
+                     title: {
+                         text: 'Monthly Booking & EMI Collection Summary',
+                         style: { fontSize: '18px'}
+                     },
+                     xAxis: {
+                         categories: categories,
+                         crosshair: true,
+                         labels: { style: { fontSize: '16px' } }
+                     },
+                     yAxis: {
+                         min: 0,
+                         title: {
+                             text: 'Amount (₹)',
+                             style: { fontSize: '16px' }
+                         },
+                         labels: {
+                             style: { fontSize: '16px' },
+                             formatter: function () { return formatINR(this.value); }
+                         }
+                     },
+                     tooltip: {
+                         shared: true,
+                         style: { fontSize: '16px' },
+                         formatter: function () {
+                             let s = `<b>${this.x}</b><br/>`;
+                             this.points.forEach(point => {
+                                 s += `<span style="color:${point.series.color}">●</span> ${point.series.name}: <b>₹${formatINR(point.y)}</b><br/>`;
+                             });
+                             return s;
+                         }
+                     },
+                     legend: {
+                         layout: 'horizontal',
+                         align: 'center',
+                         verticalAlign: 'top',
+                         x: 10,
+                         y: -10,
+                         itemMarginTop: 5,
+                         itemMarginBottom: 5,
+                         borderWidth: 1,
+                         backgroundColor: Highcharts.defaultOptions.legend.backgroundColor || '#FFFFFF',
+                         itemStyle: { fontSize: '16px' }
+                     },
+                     credits: { enabled: false },
+                    exporting: {
+                        buttons: {
+                            contextButton: {
+                                symbolSize: 20,
+                                theme: { style: { fontSize: '16px' } }
+                            }
+                        }
+                    },
+                     plotOptions: {
+                         column: {
+                             dataLabels: {
+                                 enabled: true,
+                                 formatter: function () { return formatINR(this.y); },
+                                 style: { fontSize: '14px' }
+                             },
+                             pointPadding: 0.2,
+                             borderWidth: 0
+                         }
+                     },
+                     series: [
+                             { name: 'Booking',     data: booking_amount,     color: '#8E24AA' },
+                             { name: 'EMI Paid',    data: emi_paid_amount,    color: '#66BB6A' },
+                             { name: 'EMI Pending', data: emi_pending_amount, color: '#EF9A9A' }
+                     ]
+
+                 });
+             });
+         }
+
+
+         function GetSelesDashboard() {
+              let from_date = parseDate($('#from_date').val());
+              let to_date = parseDate($('#to_date').val());
+              uid = uid;
+              let URL_LIST = `/secure/get-sales-dashboard?from_date=${from_date}&to_date=${to_date}&uid=${uid}`;
+              showLoader();
+              $.get(URL_LIST, function (resp) {
+                   hideLoader();
+                  if (resp.success === true) {
+                       const dataArray = JSON.parse(resp.data) || [];
+                       const data = dataArray[0] || {};
+
+                       $('#booking_count').html(formatINR(data.booking_count));
+                       $('#booking_amount').html(formatINR(data.booking_amount));
+                       $('#emi_paid_count').html(formatINR(data.emi_paid_count));
+                       $('#emi_paid_amount').html(formatINR(data.emi_paid_amount));
+                       $('#emi_pending_count').html(formatINR(data.emi_pending_count));
+                       $('#emi_pending_amount').html(formatINR(data.emi_pending_amount));
+                       $('#total_user').html(formatINR(data.total_user));
+
+                   }
+               });
+          }
+
+    </script>
+}
+
+
+
+
+
+
+

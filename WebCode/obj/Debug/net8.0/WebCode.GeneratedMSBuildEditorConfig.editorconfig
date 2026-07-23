@@ -1,0 +1,517 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = WebCode
+build_property.RootNamespace = WebCode
+build_property.ProjectDir = D:\Harshita\agmcgroup_clone\WebCode\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\Harshita\agmcgroup_clone\WebCode
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/AdminFranInvoiceList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xBZG1pbkZyYW5JbnZvaWNlTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/AdminFranOrderList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xBZG1pbkZyYW5PcmRlckxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/AdminUserInvoiceList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xBZG1pblVzZXJJbnZvaWNlTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/AdminUserOrderList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xBZG1pblVzZXJPcmRlckxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/FranchiseWalletTransaction.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xGcmFuY2hpc2VXYWxsZXRUcmFuc2FjdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/FranInvoiceList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xGcmFuSW52b2ljZUxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/FranMadeOrderList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xGcmFuTWFkZU9yZGVyTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/FranReceviedOrderList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xGcmFuUmVjZXZpZWRPcmRlckxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/FranUserInvoiceList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xGcmFuVXNlckludm9pY2VMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/GenerateFranOrder.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xHZW5lcmF0ZUZyYW5PcmRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/GenerateUserInvoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xHZW5lcmF0ZVVzZXJJbnZvaWNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/GenerateUserOrder.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xHZW5lcmF0ZVVzZXJPcmRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/InvoiceUpdate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xJbnZvaWNlVXBkYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/PartyLedger.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xQYXJ0eUxlZGdlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/PartyWiseOutstanding.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xQYXJ0eVdpc2VPdXRzdGFuZGluZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/ProfitLossReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xQcm9maXRMb3NzUmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/UserInvoiceList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xVc2VySW52b2ljZUxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Billing/UserOrderList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmlsbGluZ1xVc2VyT3JkZXJMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Cart/ViewCart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FydFxWaWV3Q2FydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/AboutUs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBYm91dFVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/AddUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBZGRVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/appointment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxhcHBvaW50bWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/becomepartner.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxiZWNvbWVwYXJ0bmVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/certification.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxjZXJ0aWZpY2F0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/citycapitalproject.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxjaXR5Y2FwaXRhbHByb2plY3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/Contact.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDb250YWN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/currentproject.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxjdXJyZW50cHJvamVjdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/disclaimer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxkaXNjbGFpbWVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxFcnJvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/gallery.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxnYWxsZXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/latestproject.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxsYXRlc3Rwcm9qZWN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/privacypolicy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxwcml2YWN5cG9saWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/ProdDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcm9kRGV0YWlsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/Products.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcm9kdWN0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/projectcompleted.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxwcm9qZWN0Y29tcGxldGVkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/refundpolicy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxyZWZ1bmRwb2xpY3kuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/sitemap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxzaXRlbWFwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/termsandcondition.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVx0ZXJtc2FuZGNvbmRpdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/Thanks.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxUaGFua3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/trackbooking.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVx0cmFja2Jvb2tpbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Home/upcomingprojects.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVx1cGNvbWluZ3Byb2plY3RzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Menus/AssignPermission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudXNcQXNzaWduUGVybWlzc2lvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Payout/Binary_Payout_User.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5b3V0XEJpbmFyeV9QYXlvdXRfVXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Payout/Repurchase_Payout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5b3V0XFJlcHVyY2hhc2VfUGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Payout/Repurchase_Payout_Dispatch.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5b3V0XFJlcHVyY2hhc2VfUGF5b3V0X0Rpc3BhdGNoLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Payout/Repurchase_Payout_Dispatch_User.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5b3V0XFJlcHVyY2hhc2VfUGF5b3V0X0Rpc3BhdGNoX1VzZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Payout/Repurchase_Payout_Period.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5b3V0XFJlcHVyY2hhc2VfUGF5b3V0X1BlcmlvZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Payout/Repurchase_Payout_User.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5b3V0XFJlcHVyY2hhc2VfUGF5b3V0X1VzZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Payout/UserIncomeList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5b3V0XFVzZXJJbmNvbWVMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/AreaSave.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxBcmVhU2F2ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/BookedPlotEMIlist.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxCb29rZWRQbG90RU1JbGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/EMICalculator.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxFTUlDYWxjdWxhdG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/EMISave.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxFTUlTYXZlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/PhaseSave.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxQaGFzZVNhdmUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/PlotBook - Copy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxQbG90Qm9vayAtIENvcHkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/PlotBook.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxQbG90Qm9vay5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/PlotBookedList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxQbG90Qm9va2VkTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/PlotList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxQbG90TGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/PlotSave.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxQbG90U2F2ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/ProjectSave.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxQcm9qZWN0U2F2ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/UserBookedPlotEMI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxVc2VyQm9va2VkUGxvdEVNSS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/UserPlotBookedList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxVc2VyUGxvdEJvb2tlZExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Plot/UserPlotList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxvdFxVc2VyUGxvdExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Print/AdminInvoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpbnRcQWRtaW5JbnZvaWNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Print/AdminPO.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpbnRcQWRtaW5QTy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Print/PlotInvoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpbnRcUGxvdEludm9pY2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Print/StockTran.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpbnRcU3RvY2tUcmFuLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Print/VendorInvDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpbnRcVmVuZG9ySW52RGV0YWlsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/Batch.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXEJhdGNoLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/Category.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXENhdGVnb3J5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXERhc2hib2FyZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/EnquiryList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXEVucXVpcnlMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/MonthWiseProductQty.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXE1vbnRoV2lzZVByb2R1Y3RRdHkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/ProductAdd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXFByb2R1Y3RBZGQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/ProductList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXFByb2R1Y3RMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/SalesCollection.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXFNhbGVzQ29sbGVjdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/SalesCollectionCommission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXFNhbGVzQ29sbGVjdGlvbkNvbW1pc3Npb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/SalesDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXFNhbGVzRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/Size.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXFNpemUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/StockList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXFN0b2NrTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Secure/UserDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2VjdXJlXFVzZXJEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Shared/_DatatableScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9EYXRhdGFibGVTY3JpcHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Shared/_DatePicker.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9EYXRlUGlja2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Shared/_DropdownSearch.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ecm9wZG93blNlYXJjaC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Shared/_Loader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2FkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Shared/_Sweetalert.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Td2VldGFsZXJ0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/UserReports/MatrixTreeView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclJlcG9ydHNcTWF0cml4VHJlZVZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/UserReports/UserBinaryList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclJlcG9ydHNcVXNlckJpbmFyeUxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/UserReports/UserBinaryTree.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclJlcG9ydHNcVXNlckJpbmFyeVRyZWUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/UserReports/UserMatrixList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclJlcG9ydHNcVXNlck1hdHJpeExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/UserReports/UserRewardist.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclJlcG9ydHNcVXNlclJld2FyZGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/admin_add_franchise.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxhZG1pbl9hZGRfZnJhbmNoaXNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/admin_add_sysuser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxhZG1pbl9hZGRfc3lzdXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/admin_add_user.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxhZG1pbl9hZGRfdXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/admin_franchise_list.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxhZG1pbl9mcmFuY2hpc2VfbGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/admin_sysuser_list.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxhZG1pbl9zeXN1c2VyX2xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/admin_user_list.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxhZG1pbl91c2VyX2xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/Change_Password.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxDaGFuZ2VfUGFzc3dvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/Change_Sponsor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxDaGFuZ2VfU3BvbnNvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/subadmin_add_franchise.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxzdWJhZG1pbl9hZGRfZnJhbmNoaXNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/subadmin_franchise_list.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxzdWJhZG1pbl9mcmFuY2hpc2VfbGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/user_profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclx1c2VyX3Byb2ZpbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/User/welcomeletter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclx3ZWxjb21lbGV0dGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Vendor/GenarateVendorPO.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXEdlbmFyYXRlVmVuZG9yUE8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Vendor/VendorAdd.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXFZlbmRvckFkZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Vendor/VendorList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXFZlbmRvckxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Vendor/VendorPOList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXFZlbmRvclBPTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Vendor/VendorReceivePO.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXFZlbmRvclJlY2VpdmVQTy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Wallet/AdminCompanyWalletRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2FsbGV0XEFkbWluQ29tcGFueVdhbGxldFJlcXVlc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Wallet/AdminCompanyWalletTran.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2FsbGV0XEFkbWluQ29tcGFueVdhbGxldFRyYW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Wallet/AdminPayoutWalletTran.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2FsbGV0XEFkbWluUGF5b3V0V2FsbGV0VHJhbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Wallet/UserCompanyWalletRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2FsbGV0XFVzZXJDb21wYW55V2FsbGV0UmVxdWVzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Wallet/User_Company_Wallet_Tran.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2FsbGV0XFVzZXJfQ29tcGFueV9XYWxsZXRfVHJhbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Wallet/User_Payout_Wallet_Tran.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2FsbGV0XFVzZXJfUGF5b3V0X1dhbGxldF9UcmFuLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-rut5tlyyyx
+
+[D:/Harshita/agmcgroup_clone/WebCode/Views/Shared/_LayoutAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRBZG1pbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-d306hsxi83

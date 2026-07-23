@@ -1,0 +1,143 @@
+﻿@{
+    ViewData["Title"] = "Assign Permission";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Breadcrumb -->
+<section class="content-header d-flex justify-content-between align-items-center py-2 border-bottom">
+    <h4 class="mb-0 fw-semibold text-secondary">
+        <i class="fa fa-list me-2 text-muted"></i>Assign Permission
+    </h4>
+</section>
+<div class="clearfix"></div>
+
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <form method="post">
+            <div class="col-md-4">
+                <select id="uid" name="uid" asp-items="ViewBag.UserList" class="form-control select2">
+                    <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                </select>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-md-12">
+                <table class="table table-bordered" id="tblPermission">
+                    <thead>
+                        <tr class="table-light">
+                            <th width="80" class="text-center">
+                                <i class="fa fa-check-circle text-success"></i> Allow
+                            </th>
+                            <th class="pull-left">
+                                <i class="fa fa-list-alt text-primary"></i> Menu
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <button class="btn btn-success" id="btnSave">Save Permission</button>
+        </form>
+
+    </div>
+</section>
+
+
+@await Html.PartialAsync("_Sweetalert")
+<script>
+    $(document).ready(function () {
+        const tbody = $('#tblPermission tbody');
+        tbody.empty();
+        $('.admin-parent-menu').each(function () {
+            let parentKey = $(this).data('menukey');
+            let parentTitle = $(this).find('.title').text().trim();
+            tbody.append(`
+                <tr class="table-secondary">
+                    <td>
+                        <input type="checkbox" class="parent-checkbox menu-checkbox" name="menuKeys" value="${parentKey}">
+                    </td>
+                    <td><strong>${parentTitle}</strong></td>
+                </tr>
+            `);
+
+            $(this).closest('li').find('.admin-child-menu').each(function () {
+                let childKey = $(this).data('menukey');
+                let childTitle = $(this).text().trim();
+                tbody.append(`
+                    <tr>
+                        <td style="padding-left:25px">
+                            <input type="checkbox" class="child-checkbox menu-checkbox" name="menuKeys" value="${childKey}">
+                        </td>
+                        <td>↳ ${childTitle}</td>
+                    </tr>
+                `);
+            });
+        });
+    });
+</script>
+
+
+<script>
+    $(document).on('change', '.parent-checkbox', function () {
+        $(this).closest('tr').nextUntil('.table-secondary').find('.child-checkbox').prop('checked', this.checked);
+    });
+
+    $(document).on('change', '.child-checkbox', function () {
+        let parentRow = $(this).closest('tr').prevAll('.table-secondary:first');
+        let anyChecked = parentRow.nextUntil('.table-secondary').find('.child-checkbox:checked').length > 0;
+        parentRow.find('.parent-checkbox').prop('checked', anyChecked);
+    });
+</script>
+
+
+<script>
+    $('#uid').change(function () {
+        $('.menu-checkbox').prop('checked', false);
+        $.get(`/common/master-reports?mst_key=GET_MENU_PERMISSION&id=${this.value}`, function (res) {
+            const menus = JSON.parse(res.data || '[]');
+            // 🔹 Check all allowed menus (Dashboard, SalesDashboard, Child menus)
+            menus.forEach(x => { $('.menu-checkbox[value="' + x.menu_key + '"]').prop('checked', true); });
+            // 🔹 Auto-check parent ONLY if it has child menus
+            $('.parent-checkbox').each(function () {
+                const $row = $(this).closest('tr');
+                // if this parent has child rows
+                const hasChildren = $row.nextUntil('.table-secondary').find('.child-checkbox').length > 0;
+                if (hasChildren) {
+                    $(this).prop('checked',$row.nextUntil('.table-secondary').find('.child-checkbox:checked').length > 0);
+                }
+            });
+        });
+    });
+
+</script>
+
+
+<script>
+
+    $('#btnSave').click(function (e) {
+        e.preventDefault();
+        let uid = $('#uid').val();
+        if (uid == 0) {
+             showErrorLog(`@SysConstants.ERROR_HEADER`, "Please select a user");  return;
+        }
+        let menuKeyStr = $('.menu-checkbox:checked').map(function () { return this.value; }).get().join(',');
+        $.ajax({
+            url: '/menus/assign-permission',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({  uid: parseInt(uid), menu_keys: menuKeyStr  }),
+            success: function (res) {
+                if (res.success === true) {
+                    showSuccessMessage(`@SysConstants.SUCCESS_HEADER`,
+                        '✅ Your details have been updated successfully.');
+                } else {
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, res.message);
+                }
+            },
+            error: function (xhr) {
+                showErrorLog(`@SysConstants.ERROR_HEADER`, xhr.responseText);
+            }
+        });
+    });
+</script>
+

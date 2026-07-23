@@ -1,0 +1,82 @@
+﻿@model List<StockTranViewModel>
+
+@{
+    ViewData["Title"] = "StockTran";
+    Layout = null;
+}
+
+<style>
+    body {
+        font-family: Arial;
+        margin: 20px;
+    }
+
+    .title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    th {
+        background-color: #f5f5f5;
+        text-align: center;
+    }
+
+    td.text-start {
+        text-align: left;
+    }
+
+    td.text-end {
+        text-align: right;
+    }
+</style>
+
+<div class="title">Stock Detail</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>User ID</th>
+            <th>User Name</th>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Product Qty</th>
+            <th>DOE</th>
+            <th>Invoice No</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-start">@item.user_id</td>
+                    <td class="text-start">@item.name</td>
+                    <td class="text-start">@item.product_with_packsize</td>
+                    <td class="text-end">@item.qty</td>
+                    <td class="text-end">@item.product_qty</td>
+                    <td class="text-end">@item.doe?.ToString("dd-MM-yyyy")</td>
+                    <td class="text-start">@item.invoice_no</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">No data found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

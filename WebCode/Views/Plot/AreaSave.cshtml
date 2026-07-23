@@ -1,0 +1,236 @@
+﻿@{
+    ViewData["Title"] = "Area Management";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Breadcrumb -->
+<section class="content-header d-flex justify-content-between align-items-center py-2 border-bottom">
+    <h4 class="mb-0 fw-semibold text-secondary">
+        <i class="fa fa-list me-2 text-muted"></i>Area List
+    </h4>
+</section>
+<div class="clearfix"></div>
+<br />
+<!-- Main Content -->
+<section class="content">
+    <div class="row">
+        <div class="col-sm-8">
+            <div class="panel panel-bd lobidrag">
+                <div class="panel-body">
+                    <div class="table-responsive mb-4">
+                        <table id="tblList" class="table table-striped table-hover display nowrap cell-border" style="width:100%"> </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="panel panel-bd lobidrag">
+                <div class="panel-body">
+                    <!-- Form: Add / Edit -->
+                    <hr />
+                    <h4 class="header-title">
+                        <i class="fa fa-project-diagram me-2"></i> Area Add / Update
+                    </h4>
+                    <form id="SubmitForm">
+                        <input type="hidden" id="area_id" name="area_id" value="0" />
+                        <div>
+                            <label>Project Name <span class="font-bold text-danger">*</span></label>
+                            <select id="project_id" name="project_id" asp-items="ViewBag.ProjectList"
+                                    onchange="PhaseSelect(0)" class="form-control select2">
+                                <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Phase Name <span class="font-bold text-danger">*</span></label>
+                            <select id="phase_id" name="phase_id" class="form-control select2">
+                                <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Area Name <span class="font-bold text-danger">*</span></label>
+                            <input id="area_name" name="area_name" class="form-control" />
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="status" name="status" />
+                            <label for="status">Active</label>
+                        </div>
+                        <button type="submit" id="saveBtn" class="btn btn-primary">Add</button>
+                        <a id="cancelBtn" class="btn btn-danger" href="javascript:void(0);">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+@await Html.PartialAsync("_DatatableScript")
+@await Html.PartialAsync("_Sweetalert")
+<script>
+    let token = "";
+    const DOWNLOAD_FILE_NAME="Area_";
+    const URL_LIST = `/common/master-reports`;
+    const mst_key="GET_AREA_LIST";
+    $(function () {
+        token = "@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(ViewBag.Token?.ToString()))";
+        BindTableData();
+    });
+
+
+     function BindTableData() {
+         showLoader();
+         $.ajax({
+             url: URL_LIST + `?mst_key=${mst_key}`,
+             type: 'GET',
+             headers: { 'Authorization': 'Bearer ' + token },
+             success: function (response) {
+                 hideLoader();
+                 if (response.success === true && response.token_valid === true) {
+                     const data = JSON.parse(response.data) || [];
+                     $('#tblList').DataTable({
+                         dom: 'Blfrtip',
+                             scrollY: "500px",
+                             scrollX: true,
+                             scrollCollapse: true,
+                             destroy: true,
+                             responsive: true,
+                             autoWidth: false,
+                             language: { emptyTable: "No records found" },
+                             "lengthMenu": [[15, 50, 100, -1], [15, 50, 100, "All"]],
+                             "pageLength": 15,
+                             buttons: [
+                                 { extend: 'excelHtml5', text: 'Excel', filename: () => DOWNLOAD_FILE_NAME + new Date().toLocaleString('sv-SE').replace(/[: ]/g, '_') },
+                                 { extend: 'csvHtml5', text: 'CSV', filename: () => DOWNLOAD_FILE_NAME + new Date().toLocaleString('sv-SE').replace(/[: ]/g, '_') },
+                                 { extend: 'pdfHtml5', text: 'PDF', orientation: 'landscape', pageSize: 'A4', filename: () => DOWNLOAD_FILE_NAME + new Date().toLocaleString('sv-SE').replace(/[: ]/g, '_')},
+                                 { extend: 'copyHtml5', text: 'Copy'},
+                             ],
+                             data: data,
+                             columns: [
+                             {
+                                 data: 'area_id', title: 'Edit', orderable: false,
+                                 render: function (id) { return `<i class="fa fa-pencil text-primary" aria-hidden="true" onclick="Get_Detail_By_Id(${id})" style="cursor:pointer; padding:2px; margin:2px;"></i> `; }
+                             },
+                             { data: 'project_name', title: 'Project Name' },
+                             { data: 'phase_name', title: 'Phase Name' },
+                             { data: 'area_name', title: 'Area Name' },
+                             {
+                                 data: 'status', title: 'Status', orderable: false,
+                                 render: function (data) {
+                                      return data
+                                     ? '<i class="fa fa-circle text-success" aria-hidden="true" title="Active"></i> <div style="text-align:center; display:none;">' + data + '</div>'
+                                     : '<i class="fa fa-circle text-danger" aria-hidden="true" title="Inactive"></i> <div style="text-align:center; display:none;">' + data + '</div>';
+                                 }
+                             }
+                         ],
+                     });
+                 }
+             },
+             error: function (xhr, status, error) {
+                showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.');
+             }
+         });
+     }
+
+
+
+    function Get_Detail_By_Id(id) {
+        showLoader();
+        $.ajax({
+            url: URL_LIST + `?mst_key=${mst_key}&id=${id}`,
+            method: 'GET',
+            contentType: 'application/json',
+            headers: { 'Authorization': 'Bearer ' + token },
+            success: function (response) {
+                hideLoader();
+                if (response.success === true && response.token_valid === true) {
+                    const dataArray = JSON.parse(response.data) || [];
+                    const data = dataArray[0] || {};
+                    $('#area_id').val(data.area_id);
+                    $('#project_id').val(data.project_id);
+                    PhaseSelect(data.phase_id);
+                    //$('#phase_id').val(data.phase_id);
+                    $('#area_name').val(data.area_name);
+                    $('#status').prop('checked', data.status);
+                    $('#saveBtn').text('Update');
+                 } else {
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, response.message);
+                 }
+            },
+            error: function (res_error) {
+                showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+            }
+        });
+    }
+
+
+    $('#SubmitForm').submit(function (e) {
+        e.preventDefault();
+
+        if($('#project_id').val().trim() === '0') {
+             showErrorLog(`@SysConstants.ERROR_HEADER`, "Project Name is required.");  return;
+        }
+        if($('#phase_id').val().trim() === '0') {
+             showErrorLog(`@SysConstants.ERROR_HEADER`, "Phase Name is required.");  return;
+        }
+        if($('#area_name').val().trim() === '') {
+             showErrorLog(`@SysConstants.ERROR_HEADER`, "Area is required.");  return;
+        }
+        // //SELECT pr.project_id , ph.phase_id, ar.area_id, pr.project_name, ph.phase_name, ar.area_name, ar.status
+
+        const formData = new FormData(this);
+        formData.set("status", $('#status').is(':checked') ? 1 : 0);
+        showLoader();
+        $.ajax({
+            url: '/plot/area-save',
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                hideLoader();
+                if(response.success == true ){
+                    showToastSuccess('Data save successfully');
+                    $('#SubmitForm')[0].reset();
+                    $('#saveBtn').text('Add');
+                    $('#phase_id').val(0);
+                    BindTableData();
+                }else{
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, response.message);
+                }
+            },
+            error: function (res_error) {
+               showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+            }
+        });
+    });
+
+
+    $('#cancelBtn').on('click', function (e) {
+        e.preventDefault();
+        $('#SubmitForm')[0].reset();
+        $('#saveBtn').text('Add'); 
+        $('#project_id').val(0);
+        $phase.empty().append(`<option value="0">'@SysConstants.DROPDOWN_DEFAULT'</option>`);
+        $('#phase_id').val(0); 
+    });
+
+
+
+    function PhaseSelect(phase_id = 0) { 
+        const project_id = $('#project_id').val();
+        const $phase = $('#phase_id');
+        const defaultText = '@SysConstants.DROPDOWN_DEFAULT';
+        $phase.empty().append(`<option value="0">${defaultText}</option>`);
+        if (!project_id || project_id == 0) {  $phase.val(0);  return; } 
+        $.get(`/common/get-master-dropdown?id=${project_id}&mst_key=GET_PHASE_LIST`)
+            .done(function (res) { 
+                if (!res || !res.data || res.data.length === 0) { $phase.val(0);  return; } 
+                $.each(res.data, function (_, i) { $phase.append(`<option value="${i.value}">${i.text}</option>`); });
+                $phase.val(phase_id);
+            })
+            .fail(function () { $phase.empty().append(`<option value="0">${defaultText}</option>`);  $phase.val(0); });
+    }
+</script>

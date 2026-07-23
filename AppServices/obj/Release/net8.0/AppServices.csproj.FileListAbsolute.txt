@@ -1,0 +1,15 @@
+D:\Rahul\agmcgroup\AppServices\bin\Release\net8.0\AppServices.deps.json
+D:\Rahul\agmcgroup\AppServices\bin\Release\net8.0\AppServices.dll
+D:\Rahul\agmcgroup\AppServices\bin\Release\net8.0\AppServices.pdb
+D:\Rahul\agmcgroup\AppServices\bin\Release\net8.0\AppModels.dll
+D:\Rahul\agmcgroup\AppServices\bin\Release\net8.0\AppModels.pdb
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\AppServices.csproj.AssemblyReference.cache
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\AppServices.GeneratedMSBuildEditorConfig.editorconfig
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\AppServices.AssemblyInfoInputs.cache
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\AppServices.AssemblyInfo.cs
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\AppServices.csproj.CoreCompileInputs.cache
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\AppServi.98DF7DA4.Up2Date
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\AppServices.dll
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\refint\AppServices.dll
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\AppServices.pdb
+D:\Rahul\agmcgroup\AppServices\obj\Release\net8.0\ref\AppServices.dll

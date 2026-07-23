@@ -1,0 +1,561 @@
+﻿@{
+    ViewData["Title"] = "Plot Management";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Breadcrumb -->
+<section class="content-header d-flex justify-content-between align-items-center py-2 border-bottom">
+    <h4 class="mb-0 fw-semibold text-secondary">
+        <i class="fa fa-list me-2 text-muted"></i>Plot Booking System
+    </h4>
+    <a asp-controller="plot" asp-action="plot-list" class="btn btn-sm btn-outline-success"> Plot Details </a>
+</section>
+<div class="clearfix"></div>
+<!-- Main Content -->
+<section class="content">
+
+    <!-- ================= PLOT BOOKING SECTION ================= -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form id="SubmitForm">
+                <div class="card-body">
+                    <input type="hidden" id="plot_id" name="plot_id" value="0" />
+                    <input type="hidden" id="uid" name="uid" value="0" />
+                    <input type="hidden" id="tenure_months" name="tenure_months" value="0" />
+                    <input type="hidden" id="total_installments" name="total_installments" value="0" />
+                    
+                   
+                    <!-- ===== Plot Information ===== -->
+                    <div class="d-flex align-items-center mb-3 border-bottom pb-2">
+                        <i class="fa fa-map text-primary me-2"></i>
+                        <h6 class="mb-0 fw-semibold text-dark">Plot Information</h6>
+                    </div>
+                    <div class="row g-3 mb-2">
+                        <div class="row g-2">
+
+                            <!-- ===== Plot / Location Info ===== -->
+                            <div class="col-md-3 pb-1">
+                                <label class="text-primary fw-semibold">
+                                    <i class="fa fa-building me-1"></i> Project
+                                </label>
+                                <input id="project_name" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-md-3 pb-1">
+                                <label class="text-primary fw-semibold">
+                                    <i class="fa fa-layer-group me-1"></i> Phase
+                                </label>
+                                <input id="phase_name" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-md-3 pb-1">
+                                <label class="text-primary fw-semibold">
+                                    <i class="fa fa-map-marked-alt me-1"></i> Area
+                                </label>
+                                <input id="area_name" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-md-3 pb-1">
+                                <label class="text-primary fw-semibold">
+                                    <i class="fa fa-map-pin me-1"></i> Plot Name
+                                </label>
+                                <input id="plot_name" class="form-control" readonly>
+                            </div>
+
+                            <!-- ===== Size & Rate ===== -->
+                            <div class="col-md-2 pb-1">
+                                <label class="text-info fw-semibold">
+                                    <i class="fa fa-ruler-combined me-1"></i> Size (Sq. Ft.)
+                                </label>
+                                <input id="plot_size_sqft" name="plot_size_sqft" class="form-control" readonly>
+                            </div>
+                            
+                            <div class="col-md-2 pb-1">
+                                <label class="text-info fw-semibold">
+                                    <i class="fa fa-rupee-sign me-1"></i> Rate / Sq. Ft.
+                                </label>
+                                <input id="rate_per_sqft" name="rate_per_sqft" class="form-control" readonly>
+                            </div>
+
+                            <!-- ===== Financial Info ===== -->
+                            <div class="col-md-2 pb-1">
+                                <label class="text-success fw-semibold">
+                                    <i class="fa fa-coins me-1"></i> Total Amount
+                                </label>
+                                <input id="total_amount" name="total_amount" class="form-control fw-bold text-success" readonly>
+                            </div>
+
+                            <div class="col-md-2 pb-1">
+                                <label class="text-primary fw-semibold">
+                                    <i class="fa fa-wallet me-1"></i> Booking Amount
+                                </label>
+                                <input id="booking_amount" name="booking_amount" class="form-control fw-bold text-primary" readonly>
+                            </div>
+                             
+                            <div class="col-md-2 pb-1">
+                                <label class="text-secondary fw-semibold">
+                                    <i class="fa fa-calendar-alt me-1"></i>EMI Types  <strong class="text-danger">*</strong>
+                                </label>
+                                <select id="emi_type" name="emi_type" class="form-control">
+                                    <option value="0">🔍 EMI Types </option>
+                                    <option value="12">Monthly </option>
+                                    <option value="4">Quarterly </option>
+                                    <option value="2">Half-Yearly </option>
+                                    <option value="1">Yearly </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-2 pb-1">
+                                <label class="text-secondary fw-semibold">
+                                    <i class="fa fa-calendar-alt me-1"></i> EMI Plan <strong class="text-danger">*</strong>
+                                </label>
+                                <select id="emi_id" name="emi_id" class="form-control select2"
+                                        asp-items="ViewBag.EMIList" onchange="EMI_Rate()">
+                                    <option value="0">🔍 Select EMI Plan</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-2 pb-1">
+                                <label class="text-warning fw-semibold">
+                                    <i class="fa fa-tags me-1"></i> Discount
+                                </label>
+                                <input id="discount" name="discount" class="form-control" maxlength="9" 
+                                       onkeypress="return onlyInteger(event)" placeholder="0">
+                            </div>
+
+                            <!-- ===== EMI Calculation ===== -->
+                            <div class="col-md-2 pb-1 d-none">
+                                <label class="text-danger fw-semibold">
+                                    <i class="fa fa-percent me-1"></i> Interest Rate (%)
+                                </label>
+                                <input id="interest_rate" name="interest_rate" value="0" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-md-2 pb-1 d-none">
+                                <label class="text-danger fw-semibold text-nowrap">
+                                    <i class="fa fa-money-bill-wave me-1"></i> Interest Amount
+                                </label>
+                                <input id="interest" name="interest" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-md-2 pb-1">
+                                <label class="text-dark fw-semibold text-nowrap">
+                                    <i class="fa fa-calculator me-1"></i> Consideration Amt
+                                </label>
+                                <input id="consideration_amount" name="consideration_amount" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-md-2 pb-1">
+                                <label class="text-dark fw-semibold">
+                                    <i class="fa fa-money-bill-wave me-1"></i> Term Amount
+                                </label>
+                                <input id="term_amount" name="term_amount" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-2 pb-1">
+                                <label class="text-success fw-semibold">
+                                    <i class="fa fa-check-circle me-1"></i> Final Amount
+                                </label>
+                                <input id="final_amount" name="final_amount" class="form-control fw-bold text-success" readonly>
+                            </div>
+                            <div class="col-md-2 pb-1">
+                                <label class="text-success fw-semibold">
+                                    <i class="fa fa-receipt me-1"></i> EMI Amount
+                                </label>
+                                <input id="emi_amount" name="emi_amount" class="form-control fw-bold text-success" readonly>
+                            </div>
+
+                            <div class="col-md-2 pb-1">
+                                <label class="text-secondary fw-semibold">
+                                    <i class="fa fa-flag me-1"></i> Status
+                                </label>
+                                <select id="status" class="form-control" disabled>
+                                    <option value="1">🟢 Available</option>
+                                    <option value="2">🟠 Booked</option>
+                                    <option value="3">🔵 Fully Paid</option>
+                                    <option value="4">🔴 Cancelled</option>
+                                    <option value="5">⛔ Not for Sale</option>
+                                </select>
+                            </div>
+
+
+                        </div>
+                        <hr>
+
+                        <!-- ===== User Information ===== -->
+                        <div class="d-flex align-items-center mb-1 border-bottom pb-1">
+                            <i class="fa fa-user text-primary me-2"></i>
+                            <h6 class="mb-0 fw-semibold text-dark">Customer Information</h6>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-md-4">
+                                <label class="fw-semibold">User ID <strong class="text-danger">*</strong></label>
+                                <input id="user_id" name="user_id" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="fw-semibold">User Name</label>
+                                <input id="name" class="form-control" readonly>
+                            </div>
+                             
+                            <div class="col-md-4">
+                                <label class="fw-semibold">Mobile</label>
+                                <input id="mobile" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <hr>
+
+                        <!-- ===== Payment Details ===== -->
+                        <div class="d-flex align-items-center mb-1 border-bottom pb-1">
+                            <i class="fa fa-credit-card text-primary me-2"></i>
+                            <h6 class="mb-0 fw-semibold text-dark">Payment Details</h6>
+                        </div>
+                        <div class="row g-1">
+                            <div class="col-md-2">
+                                <label>Payment Mode <strong class="text-danger">*</strong></label>
+                                <select id="pay_id" name="pay_id" onchange="PaymentOption()" class="form-control">
+                                    <option value="0">🔍Payment Option</option>
+                                    <option value="1">💵 Cash</option>
+                                    <option value="4">🏦 Net Banking</option>
+                                    @*  <option value="2">📦 COD</option> *@
+                                    <option value="3">📲 UPI</option>
+                                    <option value="5">🧾 Cheque</option>
+                                    <option value="6">💳 Credit Card</option>
+                                    <option value="7">💳 Debit Card</option>
+                                    <option value="8">📄 DD</option>
+                                   @*  <option value="9">👛Company Wallet</option> *@
+                                </select>
+                            </div>
+                            <div id="div_bank_name" class="col-md-3">
+                                <label>Bank name</label>
+                                <input id="bank_name" name="bank_name" class="form-control" type="text" placeholder="Bank name" maxlength="50" />
+                            </div>
+                            <div id="div_check_no" class="col-md-3">
+                                <label>Transaction / Ref No</label>
+                                <input id="check_no" name="check_no" class="form-control" type="text" placeholder="DD/Cheque/UPI/Tran No." maxlength="35" />
+                            </div>
+                            <div id="div_checkdate" class="col-md-2">
+                                <label>Date</label>
+                                <input id="checkdate" name="checkdate" class="form-control" placeholder="Date" maxlength="20">
+                            </div>
+                             
+                            <div class="col-md-12">
+                                <label>Remarks</label>
+                                <textarea id="remark" name="remark" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer text-end">
+                        <button id="btnsubmit" type="button" class="btn btn-success">
+                            <i class="fa fa-check me-1"></i> Confirm Booking
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@await Html.PartialAsync("_DatatableScript")
+@await Html.PartialAsync("_Sweetalert")
+
+<script>
+    let token = "";
+    const URL_LIST = `/common/master-reports`;
+    var mst_key="";
+
+    const plot_id = window.location.pathname.split('/').pop();
+    $(function () {
+
+        const formatDate = date => date.toLocaleDateString('en-GB').split('/').join('-');
+        const today = new Date();
+        $('#checkdate').val(formatDate(today));
+        $('#checkdate, #checkdate').datetimepicker({ timepicker: false, format: 'd-m-Y' });
+
+
+        if(parseInt(plot_id)>0){
+            Get_Detail_By_Id(plot_id);
+        }
+        token = "@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(ViewBag.Token?.ToString()))";
+    });
+
+
+    function PaymentOption() {
+        let pay_id = $('#pay_id').val();
+        if (pay_id == "0" || pay_id == "1" || pay_id == "2" || pay_id == "9" || pay_id == "10") {
+            $('#div_bank_name').hide();
+            $('#div_check_no').hide();
+            $('#div_checkdate').hide();
+        }
+        else {
+            $('#div_bank_name').show();
+            $('#div_check_no').show();
+            $('#div_checkdate').show();
+        }
+        // $('#lbl_walletBalance').text('0.00');
+        // if(pay_id == "9" || pay_id == "10"){
+        //     BindBalance();
+        // }
+    }
+
+
+
+    $('#user_id').on('blur', function () {
+        const user_id = this.value.trim();
+        if (user_id.length < 3) return clearUser();
+        t = setTimeout(() => getUserDetail(user_id), 400);
+    });
+
+
+    function Get_Detail_By_Id(plot_id) {
+        mst_key="GET_PLOT_LIST";
+        showLoader();
+        $.ajax({
+            url: URL_LIST + `?mst_key=${mst_key}&id=${plot_id}`,
+            method: 'GET',
+            contentType: 'application/json',
+            headers: { 'Authorization': 'Bearer ' + token },
+            success: function (response) {
+                hideLoader();
+                if (response.success === true) {
+                    const dataArray = JSON.parse(response.data) || [];
+                    const data = dataArray[0] || {};
+                    $('#plot_id').val(data.plot_id);
+
+                    $('#project_name').val(data.project_name);
+                    $('#phase_name').val(data.phase_name);
+                    $('#area_name').val(data.area_name);
+                    $('#plot_name').val(data.plot_name);
+
+                    $('#plot_size_sqft').val(data.plot_size_sqft);
+                    $('#rate_per_sqft').val(data.rate_per_sqft);
+                    $('#total_amount').val(data.total_amount);
+                    $('#booking_amount').val(data.booking_amount);
+                    $('#status').val(data.status);
+                    if(data.status == "2" || data.status == "3"){
+                        $('#btnsubmit').prop('disabled', true).removeClass('btn-success').addClass('btn-secondary').html('<i class="fa fa-check me-1"></i> Already Booked');
+                    }
+                    calculateEMI();
+                 } else {
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, response.message);
+                 }
+            },
+            error: function (res_error) {
+                showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+            }
+        });
+    }
+
+
+
+    function getUserDetail(user_id) {
+        showLoader();
+        mst_key="GET_BASIC_USER_DATA";
+        $('#uid').val(0);
+        $('#user_id').val('');
+        $('#name').val('');
+        $('#mobile').val('');
+
+        $.ajax({
+            url: `${URL_LIST}?mst_key=${mst_key}&user_id=${user_id}`,
+            type: 'GET',
+            headers: { 'Authorization': 'Bearer ' + token },
+            success: function (res) {
+                hideLoader();
+                if (res.success === true ) {
+                    const dataArray = JSON.parse(res.data) || [];
+                    const data = dataArray[0] || {};
+                    $('#uid').val(data.uid);
+                    $('#user_id').val(data.user_id);
+                    $('#name').val(data.name);
+                    $('#mobile').val(data.mobile);
+                 } else {
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, response.message);
+                 }
+            },
+
+            error: function () {
+                hideLoader();
+                clearUserFields();
+                showErrorLog(`@SysConstants.ERROR_HEADER`, "Unable to fetch user details");
+            }
+        });
+    }
+
+
+    function EMI_Rate(){
+        mst_key="GET_EMI_PLAN_LIST";
+        let emi_id =$('#emi_id').val();
+        if(emi_id =='0'){
+            $('#interest_rate').val(0);
+            $('#tenure_months').val(0);
+            calculateEMI();
+            return;
+        }
+        showLoader();
+        $.ajax({
+            url: URL_LIST + `?mst_key=${mst_key}&id=${emi_id}`,
+            method: 'GET',
+            contentType: 'application/json',
+            success: function (response) {
+                hideLoader();
+                if (response.success === true) {
+                    const dataArray = JSON.parse(response.data) || [];
+                    const data = dataArray[0] || {};
+                    //$('#interest_rate').val(data.interest_rate);
+                    $('#tenure_months').val(data.tenure_months);
+                    calculateEMI();
+                 } else {
+                    showErrorLog(`@SysConstants.ERROR_HEADER`, response.message);
+                 }
+            },
+            error: function (res_error) {
+                showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+            }
+        });
+    }
+    
+
+    $('#discount, #emi_id, #emi_type').on('input change', calculateEMI);
+
+
+    function calculateEMI() {
+
+        const totalAmount   = Number($('#total_amount').val()) || 0;
+        const bookingAmount = Number($('#booking_amount').val()) || 0;
+        const discount      = Number($('#discount').val()) || 0;
+        const interestRate  = Number($('#interest_rate').val()) || 0;
+        //$('#tenure_months').val(0);
+        const emiType       = Number($('#emi_type').val()) || 0; // 12,4,2,1
+        const emiPlanYears  = Number($('#tenure_months').val()) || 0;   // 1,2,3,4
+
+        if (totalAmount <= 0 || emiType <= 0 || emiPlanYears <= 0) {
+            $('#emi_amount').val('');
+            return;
+        }
+        debugger;
+
+        // 1️⃣ Consideration Amount
+        const considerationAmount = Math.max(totalAmount - discount, 0);
+
+        // 2️⃣ Principal Amount
+        const principalAmount = Math.max(considerationAmount - bookingAmount, 0);
+
+        // 3️⃣ Total EMI Count
+        const total_installments = emiType * emiPlanYears;
+
+        // 4️⃣ Flat Interest
+        const interestAmount = (principalAmount * interestRate * emiPlanYears) / 100;
+
+        // 5️⃣ Final Amount
+        const finalAmount = principalAmount + interestAmount;
+
+        // 6️⃣ EMI Amount
+        const emiAmount = finalAmount / total_installments;
+       
+        $('#total_installments').val(total_installments);
+        // 🔹 Bind values
+        $('#consideration_amount').val(considerationAmount.toFixed(2));
+        $('#term_amount').val(principalAmount.toFixed(2));
+        $('#final_amount').val(finalAmount.toFixed(2));
+        $('#emi_amount').val(emiAmount.toFixed(2));
+    }
+
+     
+
+
+    $('#btnsubmit').on('click', function () {
+         
+        const total_amount = $('#total_amount').val();
+        const booking_amount = $('#booking_amount').val();
+        const customer = $('#user_id').val() + ' (' + $('#name').val()+')';
+        const plotName = $('#plot_name').val() + ' ' + $('#plot_size_sqft').val() + ' (Sq.Ft.)';
+        const payMode = $('#pay_id option:selected').text();
+          
+        Swal.fire({
+            icon: 'warning',
+            title: 'Confirm Plot Booking',
+            html: `
+                <div style="text-align:left; font-size:15px; line-height:1.6;">
+                    <p><strong>Are you sure you want to proceed with this plot booking?</strong></p>
+                    <p>Once confirmed:</p>
+                    <ul style="padding-left:18px;">
+                        <li>The plot will be marked as <b>Booked</b></li>
+                        <li>Booking amount and terms will be finalized</li>
+
+                        <li>Customer: <b>${customer}</b></li>
+                        <li>Plot: <b>${plotName}</b></li>
+                        <li>Total Amount: <b>₹ ${total_amount.toLocaleString()}</b></li>
+                        <li>Booking Amount: <b>₹ ${booking_amount.toLocaleString()}</b></li>
+                        <li>Payment Mode: <b>${payMode}</b></li>
+                        <li>This action cannot be undone</li>
+                    </ul>
+                </div>
+            `,
+            showCancelButton: true,
+            confirmButtonText: 'Yes, Book Plot',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#28a745',
+            cancelButtonColor: '#dc3545',
+            width: '38%'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                savePlotBooking();
+            }
+        });
+    });
+
+
+
+    function savePlotBooking() {
+        let plot_id = +$('#plot_id').val() || 0;
+        let uid = +$('#uid').val() || 0;
+        let emi_id = +$('#emi_id').val() || 0;
+        let pay_id = +$('#pay_id').val() || 0;
+        let emi_type = +$('#emi_type').val() || 0;
+        if (plot_id === 0) { showErrorLog('Error', 'Invalid plot selected.'); return; }
+        if (uid === 0) { showErrorLog('Error', 'Customer is required.'); return; }
+        if (emi_type === 0) {  showErrorLog('Error', 'Please select an EMI Types.'); return; }
+        if (emi_id === 0) {  showErrorLog('Error', 'Please select an EMI plan.'); return; }
+        
+
+        if (pay_id === 0) { showErrorLog('Error', 'Please select a payment mode.'); return; }
+
+        const formData = new FormData($('#SubmitForm')[0]);
+        showLoader();
+        $.ajax({
+            url: '/plot/plot-book',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                hideLoader();
+                if (response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Booking Successful',
+                        text: 'The plot has been booked successfully.',
+                        confirmButtonText: 'OK',
+                        confirmButtonColor: '#28a745',
+                        allowOutsideClick: false,   // 🔒 Prevent closing by clicking outside
+                        allowEscapeKey: false,      // 🔒 Prevent closing by pressing ESC
+                        allowEnterKey: false        // 🔒 Prevent auto-confirm with Enter
+                    }).then(() => { window.location.href = '/plot/plot-booked-list'; });
+                    $('#SubmitForm')[0].reset();
+                    $('#plot_id').val(0);
+
+                } else {
+                    showErrorLog('Error', response.message);
+                }
+            },
+            error: function () {
+                hideLoader();
+                showErrorLog('Error', 'Unexpected error occurred.');
+            }
+        });
+    }
+
+
+</script>
+@await Html.PartialAsync("_DatePicker")

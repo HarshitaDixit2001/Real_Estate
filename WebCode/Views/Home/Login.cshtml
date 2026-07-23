@@ -1,0 +1,130 @@
+﻿@model AppModels.LoginRequest;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+}
+
+
+
+<!-- BREADCRUMB AREA START -->
+<div class="ltn__breadcrumb-area text-left bg-image " data-bs-bg="/img/bg/14.png">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ltn__breadcrumb-inner">
+                    <h1 class="page-title" style="color: #fff;">User Login </h1>
+                    <div class="ltn__breadcrumb-list">
+                        <ul style="color: #fff;">
+                            <li style="color: #fff;"><a asp-action="index" asp-controller="home"><span class="ltn__secondary-color"><i class="fas fa-home"></i></span>Home</a> <span class="fa fa-angle-right"></span></li>
+                            <li style="color: #fff;">User Login </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- BREADCRUMB AREA END -->
+<!--// Breadcrumb -->
+<div class="container">
+    <div class="row">
+        <div class="col-lg-3"></div>
+        <div class="col-lg-6">
+            @await Html.PartialAsync("_Loader")
+
+            @using (Html.BeginForm("Login", "home", FormMethod.Post, new { enctype = "multipart/form-data", onsubmit = "return showLoader(this);" }))
+            {
+
+                <div class="login-box">
+                    @* <h3 class="text-left" style="color: #000; font-weight: bold;">Welcome To Login Portal </h3> *@
+                    <h2 class="fw-bold mb-1">🔐 Secure Sign-In</h2>
+
+                    <div class="col-lg-12">
+                        <div class="form-group1">
+                            <label> <i class="fas fa-user text-primary"></i> Login ID </label>
+
+                            <input type="text" asp-for="login_id" class="form-control rounded-end" required placeholder="Enter your login ID" />
+                            <span asp-validation-for="login_id" class="text-danger small"></span>
+                            <div class="clearfix"></div>
+                            <br />
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="form-group2">
+                            <label> <i class="fas fa-lock text-primary"></i> Password  </label>
+                            <input type="password" asp-for="password" class="form-control rounded-end" required placeholder="Enter your password" />
+                            <span asp-validation-for="password" class="text-danger small"></span>
+                            @*  <asp:TextBox ID="txt_pass" runat="server" placeholder="password" class="form-control" TextMode="Password" ></asp:TextBox> *@
+                            <div class="clearfix"></div>
+                            <br />
+                        </div>
+                    </div>
+                    <!-- CAPTCHA Section -->
+                    <div class="mb-12 d-flex align-items-center">
+                        <label class="form-label fw-semibold me-2 mb-0">
+                            🤖 Captcha: <span class="text-success">@ViewBag.Num1 + @ViewBag.Num2 = ?</span>
+                        </label>
+                        <input type="number" name="Sum_input" class="form-control me-2 w-auto" placeholder="Answer" required />
+                        <input type="hidden" name="Num1" value="@ViewBag.Num1" />
+                        <input type="hidden" name="Num2" value="@ViewBag.Num2" />
+                    </div>
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-primar1y book-ride">🔓 Login</button>
+                        @*  <asp:Button ID="admin_btn" class="btn btn-primar1y book-ride" runat="server" OnClick="admin_btn_Click" Text="ADMIN LOGIN" /> *@
+                    </div>
+
+                    <div asp-validation-summary="ModelOnly"></div>
+                    @Html.ValidationSummary(false, "", new { @class = "text-danger small" })
+
+                    <!-- Back & Register -->
+                    <div class="text-center mt-3">
+                        <a href="/" class="text-decoration-none text-primary">← Back to Home</a><br />
+                        <span class="text-muted">Don't have an account?</span>
+                        <a asp-controller="home" asp-action="adduser" class="text-success fw-semibold text-decoration-none"> Register here</a>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="col-lg-3"></div>
+    </div>
+</div>
+<script src="~/js/jquery-3.7.1.min.js"></script>
+
+ 
+<input type="hidden" id="tempError" value="@TempData["Error"]" />
+<script>
+    $(function () {
+        const errorMsg = $('#tempError').val();
+        if (errorMsg) {
+            showErrorLog('@SysConstants.ERROR_HEADER', errorMsg);
+        }
+    }); 
+</script>
+
+
+
+
+<style>
+    .certificatopm img {
+        border: 10px solid #ececec;
+    }
+
+    .book-ride {
+        background-color: #fd6d09 !important;
+        border-radius: 30px !important;
+        color: #fff !important;
+        padding: 6px 20px !important;
+        min-width: max-content;
+    }
+
+    .login-box {
+        background-color: #fff;
+        box-shadow: 1px 1px 10px #bbbbbb61;
+        padding: 20px;
+        margin: 30px 0px;
+        border-radius: 20px;
+    }
+
+    .cst-btn-regis {
+        margin-top: 10px;
+    }
+</style>

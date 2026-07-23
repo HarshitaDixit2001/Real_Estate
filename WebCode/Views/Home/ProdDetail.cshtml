@@ -1,0 +1,240 @@
+﻿@model ProductDetailViewModel
+@{
+    ViewData["Title"] = "Product Detail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+  
+<section class="py-5">
+
+    <div class="container">
+        <div class="cart-panel">
+            <!-- Product Details -->
+            <div class="row g-5 align-items-start">
+                <!-- Left: Main Image + Thumbnails -->
+                <div class="col-md-5">
+                    <!-- Main Product Image with Zoom on Click -->
+                    <div class="border rounded-4 shadow-sm p-3 text-center bg-white">
+                        @* <img id="mainImage" src="@Model.img1" class="img-fluid rounded"
+                             style="max-width: 300px; cursor: zoom-in;"
+                             alt="Main Product Image" data-bs-toggle="modal" data-bs-target="#zoomModal" /> *@
+                        <img id="mainImage" src="~/images/product/product-1.jpg" class="img-fluid rounded"
+                             style="max-width: 300px; cursor: zoom-in;"
+                             alt="Main Product Image" data-bs-toggle="modal" data-bs-target="#zoomModal" loading="lazy" />
+                    </div>
+
+                    <!-- Thumbnails -->
+                    <div class="d-flex gap-2 mt-3 flex-wrap justify-content-center">
+                        @{
+                            Random rnd = new Random();
+                        }
+                        @foreach (var img in Model.ImageList)
+                        {
+                            var imgs = "product-" + rnd.Next(1, 6) + ".jpg";
+                            <img src="~/images/product/@imgs" class="img-thumbnail border" style="width: 70px; height: 70px; object-fit: cover; cursor: pointer;"
+                                 onclick="updateMainImage(this.src)" loading="lazy" />
+                        }
+                    </div> 
+                </div>
+                 
+                <!-- Right: Product Info + Tab List -->
+                <div class="col-md-7">
+
+                    <!-- Product Details Compact Card -->
+                    <div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+                        <div class="row g-3 align-items-center">
+
+                            <!-- First Line: Product Code + Name -->
+                            <div class="col-12">
+                                <div class="d-flex flex-wrap align-items-center gap-3">
+                                    <div class="text-muted small">
+                                        <i class="bi bi-upc-scan me-1"></i> <strong>Code:</strong> @Model.prod_code
+                                    </div>
+                                    <div class="fw-semibold text-dark text-truncate" style="max-width: 100%;">
+                                        <i class="bi bi-tag-fill me-1 text-primary"></i>
+                                        @{
+                                            var name = @Model.prod_name?.Length > 70
+                                            ? @Model.prod_name.Substring(0, 70) + "..."
+                                            : @Model.prod_name ;
+                                        }
+                                        @name  
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Second Line: HSN Code + Rating -->
+                            <div class="col-12">
+                                <div class="d-flex flex-wrap align-items-center gap-4">
+                                    <div class="text-muted small">
+                                        <i class="bi bi-box me-1"></i> <strong>HSN:</strong> @Model.hsncode
+                                    </div>
+                                    <div class="text-warning small">
+                                        <strong>Rating:</strong>
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <i class="bi @(i <= Model.rating ? "bi-star-fill" : "bi-star") me-1"></i>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                     
+
+                    <!-- Description -->
+                    <div class="bg-light p-4 rounded shadow-sm mb-4 border-start border-4 border-primary">
+                        <h5 class="mb-2 text-dark"><i class="bi bi-info-circle-fill text-primary me-2"></i>Description</h5>
+                        <div class="text-muted fs-6">@Html.Raw(Model.prod_desc)</div>
+                    </div>
+
+                    <!-- Price & Info Grid -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-6 col-md-2">
+                            <div class="border p-2 text-center small bg-white rounded shadow-sm">
+                                <div class="text-muted">MRP</div>
+                                <div class="text-danger fw-bold"><s>₹@Model.mrp?.ToString("0.00")</s></div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <div class="border p-2 text-center small bg-white rounded shadow-sm">
+                                <div class="text-muted">DP</div>
+                                <div class="text-success fw-bold">₹@Model.price?.ToString("0.00")</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <div class="border p-2 text-center small bg-white rounded shadow-sm">
+                                <div class="text-muted">BV</div>
+                                <div class="fw-bold">@Model.bv?.ToString("0.00")</div>
+                            </div>
+                        </div> 
+                        <!-- Add to Cart Button -->
+                        <div class="col-6 col-md-6">
+                            <a href="javascript:void(0)" onclick="AddToCart(0, @Model.pid, 1, '')" class="btn btn-lg btn-primary px-5 rounded-pill">
+                                <i class="bi bi-cart-plus me-2"></i> Add to Cart
+                            </a>
+                        </div>
+
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.size) || !string.IsNullOrEmpty(Model.color_name))
+                    {
+                        <div class="mb-3 d-flex align-items-center flex-wrap gap-3">
+                            @if (!string.IsNullOrEmpty(Model.size))
+                            {
+                                <div>
+                                    <label class="form-label fw-semibold me-2">Size</label>
+                                    <select class="form-select form-select-sm w-auto d-inline-block">
+                                        <option selected>@Model.size</option>
+                                    </select>
+                                </div>
+                            }
+
+                            @* Color Radio Buttons *@
+                            @if (!string.IsNullOrEmpty(Model.color_name))
+                            {
+                                <div class="d-flex align-items-center">
+                                    <label class="form-label fw-semibold me-2 mb-0">Color</label>
+                                    <div class="form-check form-check-inline mb-0">
+                                        <input class="form-check-input" type="radio" checked />
+                                        <label class="form-check-label">@Model.color_name</label>
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(Model.color_code))
+                                    {
+                                        <span class="ms-2 rounded-circle d-inline-block" style="width: 18px; height: 18px; background: @Model.color_code; border: 1px solid #ccc;"></span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                     
+                    <hr />
+                    @{
+                        var tabItems = new List<(string Title, string ContentHtml)>
+                    {
+                    (Model.t1, Model.d1),
+                    (Model.t2, Model.d2),
+                    (Model.t3, Model.d3),
+                    (Model.t4, Model.d4),
+                    (Model.t5, Model.d5)
+                    }.Where(t => !string.IsNullOrWhiteSpace(t.Title)).ToList();
+                    }
+
+                    @if (tabItems.Any())
+                    {
+                        <div class="accordion shadow-sm rounded-4 bg-white" id="productAccordion">
+                            @for (int i = 0; i < tabItems.Count; i++)
+                            {
+                                <div class="accordion-item border-0 border-bottom">
+                                    <h2 class="accordion-header" id="heading-@i">
+                                        <button class="accordion-button fw-semibold @(i != 0 ? "collapsed" : "")" type="button"
+                                                data-bs-toggle="collapse" data-bs-target="#collapse-@i"
+                                                aria-expanded="@(i == 0 ? "true" : "false")" aria-controls="collapse-@i">
+                                            @tabItems[i].Title
+                                        </button>
+                                    </h2>
+                                    <div id="collapse-@i" class="accordion-collapse collapse @(i == 0 ? "show" : "")"
+                                         aria-labelledby="heading-@i" data-bs-parent="#productAccordion">
+                                        <div class="accordion-body">
+                                            @Html.Raw(tabItems[i].ContentHtml)
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Zoom Modal -->
+<div class="modal fade" id="zoomModal" tabindex="-1" aria-labelledby="zoomModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-body text-center p-0 position-relative">
+                <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-white p-2 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                <img id="zoomedImage" src="@Model.img1" class="img-fluid rounded shadow" style="max-height: 90vh;" alt="Zoomed Product Image" />
+            </div>
+        </div>
+    </div>
+</div>
+ 
+  @section Scripts {  
+    <script>
+        // Highlight active thumbnail
+        document.querySelectorAll(".img-thumbnail").forEach(thumb => {
+            thumb.addEventListener("click", function () {
+                document.querySelectorAll(".img-thumbnail").forEach(t => t.classList.remove("border-primary"));
+                this.classList.add("border-primary");
+            });
+        });
+    
+        // Sync zoomed image with main image
+        document.getElementById("mainImage").addEventListener("click", function () {
+            document.getElementById("zoomedImage").src = this.src;
+        });
+
+        // Function to update both images and highlight thumbnails
+        function updateMainImage(src) {
+            document.getElementById("mainImage").src = src;
+            document.getElementById("zoomedImage").src = src;
+
+            document.querySelectorAll(".img-thumbnail").forEach(t => t.classList.remove("border-primary"));
+            const activeThumb = Array.from(document.querySelectorAll(".img-thumbnail")).find(t => t.src === src);
+            if (activeThumb) activeThumb.classList.add("border-primary");
+        }
+
+        // Close modal if clicking outside the zoomed image
+        document.getElementById("zoomModal").addEventListener("click", function (e) {
+            const image = document.getElementById("zoomedImage");
+            if (!image.contains(e.target)) {
+                const modal = bootstrap.Modal.getInstance(document.getElementById("zoomModal"));
+                modal.hide();
+            }
+        });
+    </script>
+
+}  
+ 

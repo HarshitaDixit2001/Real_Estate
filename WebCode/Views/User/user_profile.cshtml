@@ -1,0 +1,489 @@
+﻿@model AddUpdateUserRequest
+@{
+    ViewData["Title"] = "User_Profile";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+<!-- Breadcrumb -->
+<section class="content-header d-flex justify-content-between align-items-center py-2 border-bottom">
+    <h4 class="mb-0 fw-semibold text-secondary">
+        <i class="fa fa-list me-2 text-muted"></i>User Profile
+    </h4>
+</section>
+<div class="clearfix"></div>
+<br />
+
+<section class="content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-bd lobidrag">
+
+                <!-- 🔒 User & Nominee & Security -->
+                <div class="tab-content">
+
+                    <form asp-action="user-profile" asp-controller="user" method="post" id="FormSubmit"
+                          asp-route-user_id="@Model?.user_id" autocomplete="off" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="uid" />
+                        @Html.AntiForgeryToken()
+
+                        <h6 class="mb-3 border-bottom pb-2 text-primary">
+                            <i class="fa fa-user me-2"></i> User Details
+                        </h6>
+                        <div class="row mb-3">
+
+                            <div class="col-md-2" id="sponsorField">
+                                @if (Model?.sponsor_user_id != null)
+                                {
+                                    <label asp-for="sponsor_user_id" class="form-label">Sponsor Id</label>
+                                    <input asp-for="sponsor_user_id" class="form-control" onchange="GetSponsorName()" readonly />
+                                    <span asp-validation-for="sponsor_user_id" class="text-danger"></span>
+                                }
+                                else
+                                {
+                                    <label asp-for="sponsor_user_id" class="form-label">Sponsor Id</label>
+                                    <input asp-for="sponsor_user_id" class="form-control" onchange="GetSponsorName()" readonly />
+                                    <span asp-validation-for="sponsor_user_id" class="text-danger"></span>
+                                }
+                                <span id="sponsor_name"></span>
+                            </div>
+                            <div class="col-md-2">
+                                @if (Model?.user_id != null)
+                                {
+                                    <label asp-for="user_id" class="form-label"></label>
+                                    <input asp-for="user_id" class="form-control" maxlength="15" readonly />
+                                    <span asp-validation-for="user_id" class="text-danger"></span>
+                                }
+                                else
+                                {
+                                    <label asp-for="user_id" class="form-label"></label>
+                                    <input asp-for="user_id" class="form-control" maxlength="15" />
+                                    <span asp-validation-for="user_id" class="text-danger"></span>
+                                }
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="name" class="form-label"></label>
+                                <input asp-for="name" class="form-control" />
+                                <span asp-validation-for="name" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="mobile" class="form-label"></label>
+                                <input asp-for="mobile" class="form-control" maxlength="10" />
+                                <span asp-validation-for="mobile" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="email_id" class="form-label"></label>
+                                <input asp-for="email_id" class="form-control" />
+                                <span asp-validation-for="email_id" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label asp-for="address" class="form-label"></label>
+                                <textarea asp-for="address" class="form-control" rows="2"></textarea>
+                                <span asp-validation-for="address" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="state_id" class="form-label"></label>
+                                <select asp-for="state_id" asp-items="ViewBag.StateList"
+                                        onchange="DistrictSelect()" class="form-control select2">
+                                    <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                                </select>
+                                <span asp-validation-for="state_id" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="dist_id" class="form-label"></label>
+                                <select id="dist_id" name="dist_id" asp-items="ViewBag.DistrictList" class="form-control select2">
+                                    <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="city" class="form-label"></label>
+                                <input asp-for="city" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+
+                            <div class="col-md-2">
+                                <label asp-for="pin_code" class="form-label"></label>
+                                <input asp-for="pin_code" class="form-control" />
+                                <span asp-validation-for="pin_code" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="gender" class="form-label"></label>
+                                <select asp-for="gender" class="form-control">
+                                    <option value="">@SysConstants.DROPDOWN_DEFAULT</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="dob" class="form-label"></label>
+                                <input asp-for="dob" class="form-control" type="text" />
+                                <span asp-validation-for="dob" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="nom_name" class="form-label"></label>
+                                <input asp-for="nom_name" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="nom_rela" class="form-label"></label>
+                                <input asp-for="nom_rela" class="form-control" />
+                            </div>
+                        </div>
+
+
+
+
+                        <h6 class="section-title bank">
+                            <i class="fa-solid fa-building-columns me-2"></i> Bank Details
+                        </h6>
+
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label asp-for="bank_id" class="form-label"></label>
+                                <select id="bank_id" name="bank_id" asp-items="ViewBag.BankList" class="form-control select2">
+                                    <option value="0">@SysConstants.DROPDOWN_DEFAULT</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="account_no" class="form-label"></label>
+                                <input asp-for="account_no" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="ifsc" class="form-label"></label>
+                                <input asp-for="ifsc" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="branch" class="form-label"></label>
+                                <input asp-for="branch" class="form-control" />
+                            </div>
+                            <div class="col-md-3 d-none">
+                                <label asp-for="ac_type" class="form-label"></label>
+                                <select asp-for="ac_type" class="form-control select2">
+                                    <option value="">@SysConstants.DROPDOWN_DEFAULT</option>
+                                    <option value="Saving">Saving</option>
+                                    <option value="Current">Current</option>
+                                </select>
+
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label for="upload_bank" class="btn btn-outline-primary rounded-pill px-1 py-1">
+                                    <i class="fa fa-upload me-1 text-success"></i> Bank Image
+                                </label>
+                                <span asp-validation-for="upload_bank" class="text-danger d-block mt-1"></span>
+                                <input type="file" asp-for="upload_bank" class="form-control" onchange="previewImage(event, 'bank_img')" accept="image/*" style="display:none;" />
+                                <span asp-validation-for="upload_bank" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3">
+                                <img id="bank_img" src="@(string.IsNullOrWhiteSpace(Model?.bank_img) ? SysConstants.NO_IMAGE : "/" + Model.bank_img)" class="img-thumbnail mt-2" style="max-height:80px; cursor:zoom-in;" onclick="showZoom(this.src)" />
+                            </div>
+                            <div class="col-md-3">
+                                <span class="fw-semibold
+                                    @(Model.bank_status == 0 ? "text-warning" : Model.bank_status == 1 ? "text-success" : Model.bank_status == 2 ? "text-danger" : "text-muted")">
+                                    @(Model.bank_status == 0 ? "(Pending)" : Model.bank_status == 1 ? "(Approved)" : Model.bank_status == 2 ? "(Rejected)" : "")
+                                </span>
+                            </div>
+                        </div>
+
+
+
+                        <h6 class="section-title aadhar">
+                            <i class="fa-solid fa-id-card me-2"></i> Aadhar Details
+                        </h6>
+                        <div class="row mb-3">
+                            <div class="col-md-2">
+                                <input asp-for="aadhar_no" class="form-control" placeholder="Aadhar Number" />
+                                <span asp-validation-for="aadhar_no" class="text-danger"></span>
+                            </div>
+
+
+                            <div class="col-md-2">
+                                <label for="upload_aadhar_1" class="btn btn-outline-primary rounded-pill px-1 py-1">
+                                    <i class="fa fa-upload me-1 text-success"></i> Front-Aadhar-Img
+                                </label>
+                                <span asp-validation-for="upload_aadhar_1" class="text-danger d-block mt-1"></span>
+                                <input type="file" asp-for="upload_aadhar_1" class="form-control" onchange="previewImage(event, 'aadhar_img_1')" accept="image/*" style="display:none;" />
+                                <span asp-validation-for="upload_aadhar_1" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="upload_aadhar_2" class="btn btn-outline-primary rounded-pill px-1 py-1">
+                                    <i class="fa fa-upload me-1 text-success"></i> Back-Aadhar-Img
+                                </label>
+                                <span asp-validation-for="upload_aadhar_2" class="text-danger d-block mt-1"></span>
+                                <input type="file" asp-for="upload_aadhar_2" class="form-control" onchange="previewImage(event, 'aadhar_img_2')" accept="image/*" style="display:none;" />
+                                <span asp-validation-for="upload_aadhar_2" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <img id="aadhar_img_1" src="@(string.IsNullOrWhiteSpace(Model?.aadhar_img_1) ? SysConstants.NO_IMAGE : "/" + Model.aadhar_img_1)" class="img-thumbnail mt-2" style="max-height:80px; cursor:zoom-in;" onclick="showZoom(this.src)" />
+                            </div>
+                            <div class="col-md-2">
+                                <img id="aadhar_img_2" src="@(string.IsNullOrWhiteSpace(Model?.aadhar_img_2) ? SysConstants.NO_IMAGE : "/" + Model.aadhar_img_2)" class="img-thumbnail mt-2" style="max-height:80px; cursor:zoom-in;" onclick="showZoom(this.src)" />
+                            </div>
+                            <div class="col-md-2">
+                                <span class="fw-semibold
+                                    @(Model.aadhar_status == 0 ? "text-warning" : Model.aadhar_status == 1 ? "text-success" : Model.aadhar_status == 2 ? "text-danger" : "text-muted")">
+                                    @(Model.pan_status == 0 ? "(Pending)" : Model.pan_status == 1 ? "(Approved)" : Model.pan_status == 2 ? "(Rejected)" : "")
+                                </span>
+                            </div>
+                        </div>
+
+
+                        <h6 class="section-title pan">
+                            <i class="fa-solid fa-address-card me-2"></i> PAN Details
+                        </h6>
+                        <div class="row mb-3">
+                            <div class="col-md-2">
+                                <input asp-for="pan_no" class="form-control" placeholder="PAN No." />
+                                <span asp-validation-for="pan_no" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="upload_pan" class="btn btn-outline-primary rounded-pill px-1 py-1">
+                                    <i class="fa fa-upload me-1 text-success"></i> PAN Image
+                                </label>
+                                <span asp-validation-for="upload_pan" class="text-danger d-block mt-1"></span>
+                                <input type="file" asp-for="upload_pan" class="form-control" onchange="previewImage(event, 'pan_img')" accept="image/*" style="display:none;" />
+                                <span asp-validation-for="upload_pan" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <img id="pan_img" src="@(string.IsNullOrWhiteSpace(Model?.pan_img) ? SysConstants.NO_IMAGE : "/" + Model.pan_img)" class="img-thumbnail mt-2" style="max-height:80px; cursor:zoom-in;" onclick="showZoom(this.src)" />
+                            </div>
+                            <div class="col-md-4">
+                                <span class="fw-semibold
+                                    @(Model.pan_status == 0 ? "text-warning" : Model.pan_status == 1 ? "text-success" : Model.pan_status == 2 ? "text-danger" : "text-muted")">
+                                    @(Model.pan_status == 0 ? "(Pending)" : Model.pan_status == 1 ? "(Approved)" : Model.pan_status == 2 ? "(Rejected)" : "")
+                                </span> 
+                            </div>
+                        </div>
+
+
+
+                        <h6 class="section-title gst">
+                            <i class="fa-solid fa-file-invoice me-2"></i> GST & Profile Details
+                        </h6>
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <input asp-for="gst_no" class="form-control" type="text" placeholder="GST No." />
+                                <span asp-validation-for="gst_no" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-2">
+                                <label for="upload_gst_img" class="btn btn-outline-primary rounded-pill px-1 py-1">
+                                    <i class="fa fa-upload me-1 text-success"></i>GST Image
+                                </label>
+                                <span asp-validation-for="upload_gst_img" class="text-danger d-block mt-1"></span>
+                                <input type="file" asp-for="upload_gst_img" class="form-control" onchange="previewImage(event, 'gst_img')" accept="image/*" style="display:none;" />
+                                <span asp-validation-for="upload_gst_img" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-2">
+                                <img id="gst_img" src="@(string.IsNullOrWhiteSpace(Model?.gst_img) ? SysConstants.NO_IMAGE : "/" + Model.gst_img)" class="img-thumbnail mt-2" style="max-height:80px; cursor:zoom-in;" onclick="showZoom(this.src)" />
+                            </div>
+
+                            <div class="col-md-2">
+                                <label for="upload_pf_img" class="btn btn-outline-primary rounded-pill px-1 py-1">
+                                    <i class="fa fa-upload me-1 text-success"></i>Profile Image
+                                </label>
+                                <span asp-validation-for="upload_pf_img" class="text-danger d-block mt-1"></span>
+                                <input type="file" asp-for="upload_pf_img" class="form-control" onchange="previewImage(event, 'pf_img')" accept="image/*" style="display:none;" />
+                                <span asp-validation-for="upload_pf_img" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <img id="pf_img" class="img-thumbnail mt-2" style="max-height: 100px;" src="@(string.IsNullOrWhiteSpace(Model?.pf_img) ? SysConstants.NO_IMAGE : "/" + Model.pf_img)"  onclick="showZoom(this.src)" />
+                            </div>
+
+                            <div class="col-md-3 d-none">
+                                <label asp-for="tin_no" class="form-label"></label>
+                                <input asp-for="tin_no" class="form-control" type="text" />
+                                <span asp-validation-for="tin_no" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3 d-none">
+                                <label asp-for="cin_no" class="form-label"></label>
+                                <input asp-for="cin_no" class="form-control" type="text" />
+                                <span asp-validation-for="cin_no" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+
+
+                        <h6 class="mb-3 border-bottom pb-2 text-primary d-none">
+                            <i class="fa fa-lock me-2"></i> Security Details
+                        </h6>
+
+                        <div class="row mb-3 d-none">
+                            @if (Model?.uid == null)
+                            {
+                                <div class="col-md-3">
+                                    <label asp-for="password" class="form-label"></label>
+                                    <input asp-for="password" class="form-control" type="text" value="*********" />
+                                    <span asp-validation-for="password" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label asp-for="tran_password" class="form-label"></label>
+                                    <input asp-for="tran_password" class="form-control" type="text" value="*********"/>
+                                    <span asp-validation-for="tran_password" class="text-danger"></span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-10"> </div>
+                            <div class="col-md-2">
+                                <!-- 🔘 Submit Button -->
+                                <div class="text-end">
+                                    <label class="form-label"></label><br />
+                                    <button type="submit" class="btn btn-success" onclick="confirmSubmission(event)">
+                                        Submit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@await Html.PartialAsync("_DatatableScript")
+@await Html.PartialAsync("_DropdownSearch")
+@await Html.PartialAsync("_Sweetalert")
+@await Html.PartialAsync("_DatePicker")
+@await Html.PartialAsync("_ValidationScriptsPartial")
+
+<script>
+     let URL_DROPDOWN_LIST =  `/common/get-master-dropdown`;
+
+     $(function () {
+
+        const formatDate = date => date.toLocaleDateString('en-GB').split('/').join('-');
+        const today = new Date();
+        $('#dob').val(formatDate(today));
+        $('#dob').datetimepicker({ timepicker: false, format: 'd-m-Y' });
+
+
+        @if (TempData["Error"] != null)
+        {
+                <text> showErrorLog(`@SysConstants.ERROR_HEADER`, '@TempData["Error"]'); </text>
+        }
+        @if (TempData["Success"] != null)
+        {
+        <text> showSuccessMessage(`@SysConstants.SUCCESS_HEADER`, `@Html.Raw(TempData["Success"])`); </text>
+        }
+        $('.select2').select2({ placeholder: "🔍Select an Option", width:'100%', allowClear: true });
+
+         $('a[data-toggle="tab"]').on('show.bs.tab', function (e) {
+             localStorage.setItem('activeTab', $(e.target).attr('href'));
+         });
+         var activeTab = localStorage.getItem('activeTab');
+         if (activeTab) {
+             $('#myTab a[href="' + activeTab + '"]').tab('show');
+         }
+         GetSponsorName();
+    });
+
+
+
+
+     function confirmSubmission(event) {
+        event.preventDefault(); // stop the form from auto-submitting
+        Swal.fire({
+            icon: 'question',
+            title: '⚠️ Are you sure you want to continue?',
+            html: `<div style="text-align: left; white-space: pre-wrap; font-size: 16px;"><strong>${'Do you want to submit the details?'}</strong></div>`,
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No',
+            customClass: { htmlContainer: 'text-left' },
+            width: '35%'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById('FormSubmit').submit(); // ✅ manually submit
+            }
+        });
+    }
+
+
+
+    function DistrictSelect() {
+        const stateId = $('#state_id').val(), $dist = $('#dist_id');
+        $dist.html('<option selected value="0">Loading...</option>');
+
+        $.get(`${URL_DROPDOWN_LIST}?id=${stateId}&mst_key=GET_DISTRICT_LIST`, res => {
+            const def = '@SysConstants.DROPDOWN_DEFAULT';
+            stateId == 0
+                ? $dist.html(`<option selected value="0">${def}</option>`)
+                : PopulateControl(res.data, $dist, def, 0);
+        }).fail(() => {
+            $dist.html('<option selected value="0">@SysConstants.DROPDOWN_DEFAULT</option>');
+        });
+    }
+
+
+
+    function GetSponsorName() {
+        const userId = $('#sponsor_user_id').val();
+        const $name = $('#sponsor_name');
+        if (!userId) return $name.text('').css('color', '');
+
+        $name.text('Loading...').css('color', 'blue');
+
+        $.get(`/common/master-reports?mst_key=GET_BASIC_USER_DATA&user_id=${userId}`, res => {
+            const data = (JSON.parse(res.data || '[]')[0]) || {};
+            if (data?.name) {
+                $name.text(data.name).css('color', 'blue');
+            } else {
+                $name.text('Invalid Sponsor Name.!!').css('color', 'red');
+            }
+        }).fail(() => $name.text('').css('color', ''));
+    }
+
+</script>
+
+<style>
+    .section-title {
+        margin-bottom: 1rem;
+        padding-bottom: .5rem;
+        border-bottom: 2px solid #e9ecef;
+        font-weight: 600;
+        transition: all 0.3s ease-in-out;
+        cursor: default;
+    }
+
+        /* Smooth “sadho” movement */
+        .section-title:hover {
+            transform: translateX(6px);
+        }
+
+        /* Section colors */
+        .section-title.bank {
+            color: #0d6efd;
+        }
+        /* Bootstrap primary */
+        .section-title.aadhar {
+            color: #198754;
+        }
+        /* success */
+        .section-title.pan {
+            color: #fd7e14;
+        }
+        /* warning */
+        .section-title.gst {
+            color: #6f42c1;
+        }
+    /* purple */
+</style>

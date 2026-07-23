@@ -1,0 +1,189 @@
+﻿@{
+    ViewData["Title"] = "PLOT BOOKING INVOICE ";
+    Layout = null;
+}
+<div class="container my-4" id="printArea">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="border p-4 bg-white" style="font-family: 'Times New Roman', serif;">
+
+                <!-- Header -->
+                <div class="text-center mb-3">
+                    <h4 class="fw-bold mb-1">PLOT BOOKING INVOICE</h4>
+                    <p class="mb-0 fw-semibold">
+                        @SysConstants.COM_TITLE
+                    </p>
+                    <small>Plot Booking Invoice / Payment Receipt</small><br>
+                    <small>Website: @SysConstants.BASE_URL</small>
+                </div>
+
+                <hr>
+                 
+                <!-- Invoice Info -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Invoice No:</strong> <span id="invoice_no"></span> </p> 
+                        <p class="mb-1"><strong>Booking Ref No:</strong> <span id="booking_ref_no"></span> </p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p class="mb-1"><strong>Invoice Date:</strong> <span id="paid_date"></span> </p>
+                        <p class="mb-1"><strong>Booking Date:</strong> <span id="book_date"></span> </p>
+                    </div>
+                </div>
+
+                <!-- Customer Details -->
+                <div class="mb-3">
+                    <p class="mb-1">
+                        <strong>Customer Name:</strong>  <span id="name"></span>
+                        <span class="ms-4"><strong>Mobile No:</strong> </span> <span id="mobile"></span>
+                    </p>
+                    <p class="mb-1"><strong>Address:</strong> <span id="address"></span> </p> 
+                    <p class="mb-0"><strong>Email:</strong> <span id="email_id"></span> </p>
+                </div>
+
+                <!-- Plot Details -->
+                <h6 class="fw-bold mt-4 mb-2">Plot Details</h6>
+                <table class="table table-bordered text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Project Name</th>
+                            <th>Plot No</th>
+                            <th>Plot Size</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+                     
+                    <tbody>
+                        <tr>
+                            <td> <span id="project_name"></span> – <span id="phase_name"></span> </td>
+                            <td> <span id="plot_name"></span> </td>
+                            <td> <span id="plot_size_sqft"></span>  Sq. Ft.</td>
+                            <td> <span id="city"></span> </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Payment Details -->
+                <h6 class="fw-bold mt-4 mb-2">Payment & EMI Details</h6>
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th>Total Plot Value</th>
+                            <td> <span id="consideration_amount"></span> </td>
+                        </tr>
+                        <tr>
+                            <th>Booking Amount Paid</th>
+                            <td> <span id="booking_amount"></span> </td>
+                        </tr>
+                        <tr>
+                            <th>EMI Paid (Till Date)</th>
+                            <td> <span id="total_paid"></span> </td>
+                        </tr>
+                        <tr>
+                            <th>Balance Amount</th>
+                            <td> <span id="balance_amount"></span> </td>
+                        </tr> 
+                    </tbody>
+                </table>
+
+                <!-- Declaration -->
+                <p class="small mt-3">
+                    This is a system-generated invoice for plot booking. Payment received is subject
+                    to realization. All bookings are governed by the terms & conditions of
+                    <strong>@SysConstants.COM_TITLE</strong>.
+                </p>
+
+                <!-- Signatures -->
+                <div class="row mt-5">
+                    <div class="col-md-6 text-center">
+                        <p class="mb-5">__________________________</p>
+                        <p class="fw-semibold">Authorized Signatory</p>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <p class="mb-5">__________________________</p>
+                        <p class="fw-semibold">Customer Signature</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</div>
+
+
+<div class="text-center my-3">
+    <button class="btn btn-outline-dark btn-sm" onclick="printInvoice()">
+        🖨️ Print Invoice
+    </button>
+</div>
+<script src="~/js/jquery-3.7.1.min.js"></script>
+<script>
+    const URL_LIST = `/common/master-reports`;
+    const mst_key="GET_PLOT_INVOICE";
+    $(function () {
+        const pathSegments = window.location.pathname.split('/');
+        const emi_trn_id = pathSegments[pathSegments.length - 1];
+        if(parseInt(emi_trn_id)>0){
+            GetPlotInvoice(emi_trn_id);
+        }
+    });
+
+
+    function GetPlotInvoice(emi_trn_id) {
+        $.ajax({ 
+            url: URL_LIST + `?mst_key=${mst_key}&id=${emi_trn_id}`,
+            method: 'GET',
+            contentType: 'application/json',
+            success: function (response) {
+                if (response.success === true) {
+                     const dataArray = JSON.parse(response.data) || [];
+                     const data = dataArray[0] || {};
+
+                      $('#invoice_no').html(data.invoice_no);
+                      $('#booking_ref_no').html(data.booking_ref_no);
+
+                      $('#book_date').html(formatDate(data.book_date));
+                      $('#paid_date').html(formatDate(data.paid_date));
+                      $('#name').html(data.name);
+                      $('#mobile').html(data.mobile);
+                      $('#address').html(data.address);
+                      $('#email_id').html(data.email_id);
+                      $('#project_name').html(data.project_name);
+                      $('#phase_name').html(data.phase_name);
+                      $('#plot_size_sqft').html(data.plot_size_sqft);
+                      $('#plot_name').html(data.plot_name);
+                      $('#consideration_amount').html(data.consideration_amount);
+                      $('#booking_amount').html(data.booking_amount);
+                      $('#total_paid').html(data.total_paid);
+                      $('#balance_amount').html(data.balance_amount); 
+                 }
+            },
+            error: function (res_error) {
+                showErrorLog(`@SysConstants.ERROR_HEADER`, 'Unexpected error occurred.'); return;
+            }
+        });
+    }
+
+
+        function formatDate(d){
+        if(!d) return '';
+        return new Date(d).toLocaleDateString('en-GB',{
+            day:'2-digit',
+            month:'short',
+            year:'numeric'
+        }).replace(/ /g,'-');
+    }
+
+    function printInvoice() {
+        var printContents = document.getElementById("printArea").innerHTML;
+        var originalContents = document.body.innerHTML;
+
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+        location.reload();
+    }
+</script>
